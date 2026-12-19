@@ -1,0 +1,1313 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#1b1412">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="WAZZUPDOG">
+<title>WAZZUPDOG Schedule</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+:root{
+  --bg:#fbf6ec;--card:#fff;--ink:#241914;--muted:#7b6b60;--line:#eadfcf;--soft:#f5ecdc;
+  --brand:#c4271c;--brand2:#a31d14;--onbrand:#fff;--gold:#f2b01e;--dark:#1b1412;
+  --bj:#c4271c;--bh:#0b8a91;
+  --off:#fde6e2;--offink:#a3231a;--half:#fff0c7;--halfink:#7a5300;--abs:#e6e1da;--absink:#5d554d;
+  --ok:#1e8e4e;--shadow:0 1px 2px rgba(40,20,10,.08),0 6px 18px rgba(40,20,10,.07);--r:16px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#151010;--card:#211a17;--ink:#f6ebdd;--muted:#a8978a;--line:#3a2f2a;--soft:#2b221e;
+  --off:#46201c;--offink:#ffb4ab;--half:#44350f;--halfink:#ffd77a;--abs:#34302c;--absink:#c9c1b8;--shadow:0 1px 2px #0006,0 6px 18px #0004}}
+:root[data-theme="dark"]{
+  --bg:#151010;--card:#211a17;--ink:#f6ebdd;--muted:#a8978a;--line:#3a2f2a;--soft:#2b221e;
+  --off:#46201c;--offink:#ffb4ab;--half:#44350f;--halfink:#ffd77a;--abs:#34302c;--absink:#c9c1b8;--shadow:0 1px 2px #0006,0 6px 18px #0004}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic","Noto Sans",Arial,sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
+input,textarea,select{-webkit-user-select:text;user-select:text}
+button{font:inherit;color:inherit;cursor:pointer}
+small{font-size:.78em}
+#app{height:100dvh;display:flex;flex-direction:column}
+.rng{display:inline-flex;direction:ltr;unicode-bidi:isolate;gap:6px;align-items:baseline;flex-wrap:nowrap}.rng i{font-style:normal;opacity:.7}
+.num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;display:inline-block}
+#printArea{display:none}
+
+/* splash */
+#splash{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 38%,#4a1a14 0,#1b1412 62%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;transition:opacity .5s,visibility .5s}
+#splash.hide{opacity:0;visibility:hidden}
+#splash img{width:min(52vw,230px);height:auto;border-radius:24px;background:#fff;padding:10px;box-shadow:0 14px 50px #000a;animation:pop .9s cubic-bezier(.2,1.3,.4,1) both}
+#splash h1{margin:10px 0 0;font-size:clamp(26px,8vw,38px);letter-spacing:.14em;color:var(--gold);animation:up .8s .25s both;text-align:center;direction:ltr}
+#splash p{margin:0;font-size:13px;letter-spacing:.2em;opacity:.8;animation:up .8s .4s both;text-align:center;direction:ltr}
+#splash .bar{width:150px;height:4px;border-radius:4px;background:#ffffff22;overflow:hidden;margin-top:18px}
+#splash .bar i{display:block;height:100%;width:0;background:var(--gold);animation:load 1.5s .2s ease-out forwards}
+@keyframes pop{from{transform:scale(.4) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes up{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+@keyframes load{to{width:100%}}
+
+/* header */
+header{background:var(--dark);color:#fff;padding:calc(env(safe-area-inset-top) + 8px) 12px 10px;display:flex;align-items:center;gap:10px;flex:none;border-bottom:3px solid var(--brand)}
+header .logo{width:44px;height:44px;border-radius:12px;background:#fff;padding:2px;object-fit:contain;flex:none}
+header .ttl{min-width:0;flex:1}
+header .ttl b{display:block;color:var(--gold);letter-spacing:.08em;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr;text-align:start}
+html[dir=rtl] header .ttl b{text-align:right}
+header .ttl small{display:block;opacity:.75;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clock{text-align:end;line-height:1.15;flex:none}
+.clock .t{font-size:19px;font-weight:700;letter-spacing:.02em}
+.clock .d{font-size:11px;opacity:.8}
+.hbtn{background:#ffffff1f;border:0;color:#fff;min-width:38px;height:38px;border-radius:12px;font-weight:800;flex:none;padding:0 8px}
+.saved{position:absolute;inset-inline-start:14px;top:calc(env(safe-area-inset-top) + 58px);font-size:11px;color:#9be3b3;opacity:0;transition:opacity .3s;pointer-events:none;z-index:5}
+.saved.on{opacity:1}
+.adminbar{background:var(--gold);color:#241914;font-weight:700;font-size:12px;padding:4px 14px;display:flex;justify-content:space-between;align-items:center;flex:none}
+
+main{flex:1;overflow:auto;padding:14px 14px 20px;-webkit-overflow-scrolling:touch}
+main.flush{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.tabbar{flex:none;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(env(safe-area-inset-bottom) + 6px)}
+.tabbar button{flex:1;background:none;border:0;padding:6px 2px;border-radius:12px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;min-height:52px}
+.tabbar button svg{width:23px;height:23px}
+.tabbar button.on{color:var(--brand);background:var(--soft)}
+@media (min-width:900px){main:not(.flush){max-width:760px;margin-inline:auto;width:100%}.tabbar{justify-content:center}.tabbar button{max-width:170px}}
+
+/* ui */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:var(--shadow);margin-bottom:12px}
+h2{font-size:17px;margin:0 0 10px}h3{font-size:14px;margin:0 0 8px;color:var(--muted);font-weight:600}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:11px 16px;font-weight:700;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--onbrand)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#241914}
+.btn.danger{color:var(--offink);background:var(--off);border-color:transparent}
+.btn.block{width:100%}.btn.sm{min-height:36px;padding:6px 12px;font-size:13px}
+.btn:active{transform:scale(.98)}.btn[disabled]{opacity:.45}
+.row{display:flex;gap:8px;align-items:center}.row.wrap{flex-wrap:wrap}.grow{flex:1}.sp{height:10px}
+.muted{color:var(--muted)}.center{text-align:center}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--muted)}
+.badge.off{background:var(--off);color:var(--offink)}.badge.half{background:var(--half);color:var(--halfink)}.badge.abs{background:var(--abs);color:var(--absink)}
+.badge.ok{background:#dff3e6;color:#176b3a}
+.badge.J,.badge.H{color:#fff}.badge.J{background:var(--bj)}.badge.H{background:var(--bh)}
+.seg{display:flex;background:var(--soft);padding:4px;border-radius:14px;gap:4px}
+.seg button{flex:1;border:0;background:none;border-radius:10px;padding:10px 4px;font-weight:700;min-height:42px;color:var(--muted)}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+label.f{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:12px 0 5px}
+input[type=text],input[type=password],input[type=time],input[type=number],textarea,select{width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:11px 12px;font:inherit;min-height:44px}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--brand)}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.switch:last-child{border:0}
+.tog{width:50px;height:30px;border-radius:99px;background:var(--abs);border:0;position:relative;flex:none;transition:.2s}
+.tog::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px #0004}
+.tog.on{background:var(--ok)}.tog.on::after{left:23px}
+html[dir=rtl] .tog::after{left:auto;right:3px}html[dir=rtl] .tog.on::after{left:auto;right:23px}
+.empty{text-align:center;color:var(--muted);padding:34px 10px}
+.av{width:44px;height:44px;border-radius:50%;color:#fff;font-weight:800;display:grid;place-items:center;flex:none;font-size:18px}
+.ic{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:18px;font-weight:800}
+.flip{}html[dir=rtl] .flip{transform:scaleX(-1)}
+
+/* branch gate */
+.bcard{display:flex;align-items:center;gap:14px;width:100%;text-align:start;border:0;border-radius:20px;padding:20px 18px;margin-bottom:12px;color:#fff;box-shadow:var(--shadow)}
+.bcard.ALL{background:linear-gradient(135deg,#3b2f2a,#1b1412)}
+.bcard.J{background:linear-gradient(135deg,var(--bj),var(--bj2,#8f160e))}.bcard.H{background:linear-gradient(135deg,var(--bh),var(--bh2,#065a5f))}
+.bcard b{display:block;font-size:22px}.bcard span{opacity:.85;font-size:13px}.bcard svg{width:26px;height:26px;margin-inline-start:auto}
+.pick{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;margin-bottom:10px;box-shadow:var(--shadow)}
+.pick b{display:block;font-size:16px}
+
+/* employee cards */
+.hero{background:linear-gradient(135deg,var(--hc,#c4271c),var(--hc2,#8f160e));color:#fff;border:0;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset-inline-end:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:#ffffff14}
+.hero .lbl{font-size:12px;opacity:.85;font-weight:700;letter-spacing:.05em}
+.hero .big{font-size:30px;font-weight:800;line-height:1.15;margin:6px 0}
+.hero .big small{font-size:14px;font-weight:600;opacity:.85}
+.hero .st{display:inline-block;background:#ffffff26;border-radius:99px;padding:4px 12px;font-weight:700;font-size:13px;margin:4px 4px 0 0}
+.hero.off{background:linear-gradient(135deg,#34495e,#1f2d3a)}
+.hero.none{background:linear-gradient(135deg,#6b5d54,#463b34)}
+.seglist{margin-top:8px;display:grid;gap:6px}
+.seglist div{background:#ffffff1f;border-radius:10px;padding:8px 12px;display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.strip{display:flex;gap:8px;overflow:auto;padding-bottom:6px}
+.sday{flex:none;width:86px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 6px;text-align:center}
+.sday .w{font-size:11px;color:var(--muted);font-weight:700}.sday .n{font-size:20px;font-weight:800}
+.sday .s{font-size:11px;font-weight:700;margin-top:2px;line-height:1.25}
+.sday.off .s{color:var(--offink)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:var(--soft);border-radius:12px;padding:10px 6px;text-align:center}
+.stat b{display:block;font-size:20px}.stat span{font-size:11px;color:var(--muted);font-weight:700}
+.banner{background:var(--half);color:var(--halfink);border-radius:14px;padding:12px 14px;margin-bottom:12px;font-weight:600;font-size:13px}
+.banner b{display:block;margin-bottom:4px}
+.day{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.day.today{border:2px solid var(--gold);box-shadow:0 0 0 3px #f2b01e33}
+.day .dn{width:46px;text-align:center;flex:none;line-height:1.1}
+.day .dn b{font-size:21px;display:block}.day .dn small{color:var(--muted);font-weight:700}
+.day.fri .dn small{color:var(--brand)}
+.day .info{flex:1;min-width:0}.day .tm{font-weight:800;font-size:16px}.day .sub{font-size:12px;color:var(--muted);margin-top:2px}
+.day.off{background:var(--off);border-color:transparent}.day.off .tm{color:var(--offink)}
+.day.abs{background:var(--abs);border-color:transparent}.day.none{opacity:.55}
+
+/* period bar */
+.mbar{display:flex;gap:8px;align-items:center;padding:8px 12px;background:var(--card);border-bottom:1px solid var(--line);flex:none}
+.pbtn{flex:1;border:1.5px solid var(--line);background:var(--soft);border-radius:12px;min-height:40px;font-weight:800;font-size:15px;max-width:260px}
+.ybtn,.mbtn{border:1px solid var(--line);background:var(--card);border-radius:14px;min-height:56px;font-weight:800;font-size:15px;position:relative}
+.ybtn.on,.mbtn.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.mbtn:disabled{opacity:.25;pointer-events:none}
+.mbtn.has::after{content:"";position:absolute;top:7px;inset-inline-end:8px;width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.mbtn.now{box-shadow:inset 0 0 0 2px var(--gold)}.mbtn:not(.has){opacity:.75}
+.pgrid{display:grid;gap:8px;margin-top:10px}.pgrid.y{grid-template-columns:repeat(3,1fr)}.pgrid.m{grid-template-columns:repeat(3,1fr)}
+
+/* grid */
+.gridwrap{flex:1;overflow:auto;background:var(--card);-webkit-overflow-scrolling:touch}
+table.grid{border-collapse:separate;border-spacing:0;min-width:100%;font-size:12px}
+.grid th,.grid td{border-bottom:1px solid var(--line);border-inline-end:1px solid var(--line);padding:5px 4px;text-align:center;vertical-align:middle;background:var(--card)}
+.grid thead th{position:sticky;z-index:3;color:#fff;font-size:12px;min-width:92px;padding:6px 4px;border-color:#ffffff33}
+.grid thead tr.band th{top:0;height:24px;font-size:11px;letter-spacing:.04em;padding:2px}
+.grid thead tr.hd th{top:24px}
+.grid thead th small{display:block;font-weight:500;opacity:.8}
+.grid .dcol{position:sticky;inset-inline-start:0;z-index:2;min-width:62px;width:62px;background:var(--soft);font-weight:700}
+.grid thead .dcol{z-index:4;background:var(--dark);color:#fff}
+.grid .dcol b{font-size:16px;display:block;line-height:1.1}.grid .dcol small{color:var(--muted);font-weight:700}
+.grid .dcol .nt{display:block;font-style:normal;font-size:9px;background:var(--gold);color:#241914;border-radius:4px;padding:0 3px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:58px}
+.grid tr.fri .dcol small{color:var(--brand)}
+.grid tr.today .dcol{background:var(--gold);color:#241914}.grid tr.today .dcol small{color:#241914}
+.grid tr.today td{box-shadow:inset 0 2px 0 var(--gold),inset 0 -2px 0 var(--gold)}
+.grid td.c{height:50px;line-height:1.2}
+.grid.edit td.c{cursor:pointer}.grid.edit td.c:active{filter:brightness(.93)}
+.grid td.off{background:var(--off);color:var(--offink);font-weight:800}
+.grid td.abs{background:var(--abs);color:var(--absink);font-weight:800}
+.grid td.half{background:var(--half)}
+.grid td.bH{border-inline-start:0}
+.tt{display:block;font-weight:700;white-space:nowrap}.tt small{font-weight:600;color:var(--muted)}
+.grid td .ot{display:inline-block;font-size:10px;font-weight:800;border-radius:6px;padding:0 4px;margin-top:2px}
+.ot.p{background:#dff3e6;color:#176b3a}.ot.n{background:var(--off);color:var(--offink)}
+.hf{font-size:9px;font-weight:800;color:var(--halfink);background:var(--half);border-radius:5px;padding:0 3px}
+.bt{font-size:9px;font-weight:800;background:var(--dark);color:#fff;border-radius:4px;padding:0 3px;margin-inline-end:2px}
+.grid tfoot td,.grid tfoot th{background:var(--soft);font-weight:800;border-top:2px solid var(--line)}
+.grid tfoot th{position:sticky;inset-inline-start:0;z-index:2;font-size:10px}
+.grid tfoot tr.t3 td,.grid tfoot tr.t3 th{position:sticky;bottom:0;z-index:2;height:42px;border-top:2px solid var(--brand)}
+.grid tfoot tr.t3 th{z-index:5}
+.grid tfoot td{height:30px;padding:2px}
+
+/* sheet */
+.ov{position:fixed;inset:0;background:#000a;z-index:50;display:flex;align-items:flex-end;justify-content:center;animation:fade .2s}
+.sheet{background:var(--bg);width:100%;max-width:560px;max-height:92dvh;overflow:auto;border-radius:22px 22px 0 0;padding:8px 16px calc(env(safe-area-inset-bottom) + 18px);animation:slide .25s cubic-bezier(.2,.9,.3,1)}
+.sheet .grab{width:44px;height:5px;border-radius:5px;background:var(--line);margin:4px auto 12px}
+@keyframes fade{from{opacity:0}}@keyframes slide{from{transform:translateY(60px);opacity:0}}
+@media (min-width:640px){.ov{align-items:center}.sheet{border-radius:22px}}
+.segrow{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end;margin-bottom:8px}
+.chips{display:flex;gap:8px;overflow:auto;padding:2px 0 10px;flex:none}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;font-weight:700;white-space:nowrap;font-size:13px}
+.toast{position:fixed;inset-inline:16px;bottom:calc(env(safe-area-inset-bottom) + 76px);background:#241914;color:#fff;padding:12px 16px;border-radius:14px;z-index:90;font-weight:600;text-align:center;box-shadow:0 8px 30px #0006;animation:slide .25s;max-width:520px;margin-inline:auto}
+.toast button{margin-inline-start:14px;background:var(--gold);color:#241914;border:0;border-radius:8px;padding:4px 12px;font-weight:800}
+.toast.err{background:var(--brand2)}
+.list .it{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.list .it:last-child{border:0}
+.bh{display:flex;align-items:center;gap:8px;color:#fff;border-radius:12px;padding:8px 12px;margin:14px 0 8px;font-weight:800}
+.bh.J{background:var(--bj)}.bh.H{background:var(--bh)}.bh span{flex:1}
+.slot{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);color:var(--muted)}
+.calc{background:var(--soft);border-radius:12px;padding:10px 12px;margin-top:10px;font-weight:700;min-height:42px}
+.warn{background:var(--half);color:var(--halfink);padding:10px 12px;border-radius:12px;font-size:13px;font-weight:600}
+
+/* skins */
+:root[data-skin=navy]{color-scheme:dark;--bg:#0a1226;--card:#111c36;--ink:#e8eefc;--muted:#8fa0c4;--line:#213050;--soft:#172443;--dark:#050b1a;--brand:#5b8def;--brand2:#3d6fd1;--off:#3a1f2e;--offink:#ffadb8;--half:#3d3410;--halfink:#ffd77a;--abs:#26304a;--absink:#b9c4dc;--shadow:0 1px 2px #0008,0 6px 18px #0006}
+:root[data-skin=forest]{color-scheme:dark;--bg:#0b1812;--card:#12261c;--ink:#e6f4ec;--muted:#8fb3a0;--line:#1f3a2c;--soft:#173024;--dark:#06110c;--brand:#2fbf71;--brand2:#1f9a58;--off:#3a1f1c;--offink:#ffb4ab;--half:#3a3410;--halfink:#ffd77a;--abs:#22372c;--absink:#bcd3c5;--shadow:0 1px 2px #0008,0 6px 18px #0006}
+:root[data-skin=plum]{color-scheme:dark;--bg:#160f1e;--card:#21162e;--ink:#f3e9fb;--muted:#b39cc8;--line:#3a2850;--soft:#2b1d3c;--dark:#0d0714;--brand:#b05cf0;--brand2:#8f3fd0;--off:#40202e;--offink:#ffb4c8;--half:#3d3410;--halfink:#ffd77a;--abs:#33284a;--absink:#cbbde0;--shadow:0 1px 2px #0008,0 6px 18px #0006}
+:root[data-skin=graphite]{color-scheme:dark;--bg:#0e0e10;--card:#1a1a1c;--ink:#f2f2f2;--muted:#a0a0a5;--line:#2e2e32;--soft:#232326;--dark:#000;--brand:#ff7a45;--brand2:#e0612d;--off:#3a201c;--offink:#ffb4ab;--half:#3a3410;--halfink:#ffd77a;--abs:#2b2b30;--absink:#c4c4ca;--shadow:0 1px 2px #0008,0 6px 18px #0006}
+.skins{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.skin{width:32px;height:32px;border-radius:50%;border:3px solid var(--line);box-shadow:inset 0 0 0 2px #ffffff33}.skin.on{border-color:var(--gold);transform:scale(1.12)}
+.swr{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}.swr button{width:34px;height:34px;border-radius:50%;border:3px solid transparent}.swr button.on{border-color:var(--ink)}
+/* notes */
+.nbtn{position:relative}.nb{position:absolute;top:-5px;inset-inline-end:-5px;min-width:19px;height:19px;border-radius:10px;background:#7b6b60;color:#fff;font:700 11px/19px system-ui;text-align:center;font-style:normal;padding:0 4px}
+.nb.new{background:var(--brand);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px #ffffff22}}
+.note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.note.pin{border-color:var(--gold);background:var(--half);color:var(--halfink);display:flex;gap:10px;font-weight:600}
+.note.pin .pn{flex:none}
+.sheet .note.pin{display:block;color:var(--ink);background:var(--card)}
+.cchip{font-size:12px;font-weight:800}
+textarea{resize:vertical}
+/* print */
+@media print{
+  @page{size:A4 landscape;margin:8mm}
+  body{overflow:visible;background:#fff;color:#000;height:auto}
+  #app,#layer,#splash,.toast{display:none!important}
+  #printArea{display:block}
+  #printArea h1{font-size:18px;margin:0 0 6px}
+  #printArea table{border-collapse:collapse;width:100%;font-size:11px;margin-bottom:10px}
+  #printArea th,#printArea td{border:1px solid #999;padding:3px 4px;text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #printArea .pg{page-break-after:always}#printArea .pg:last-child{page-break-after:auto}
+  #printArea td.off{background:#fde6e2;color:#a3231a;font-weight:700}#printArea td.abs{background:#e6e1da}
+  #printArea tr.fr td:first-child,#printArea tr.fr td:nth-child(2){color:#c4271c;font-weight:700}
+  #printArea tfoot td,#printArea tfoot th{background:#f5ecdc;font-weight:700}
+}
+</style>
+</head>
+<body>
+<div id="splash">
+  <img id="spLogo" alt="logo" src="">
+  <h1 id="spName">WAZZUPDOG</h1>
+  <p id="spSub">JUFFAIR &amp; HAMALA SCHEDULE</p>
+  <div class="bar"><i></i></div>
+</div>
+<div id="app"></div>
+<div id="layer"></div>
+<div id="printArea"></div>
+
+<script>
+"use strict";
+/* ============================================================
+   WAZZUPDOG Schedule v2 — offline PWA
+   ============================================================ */
+const DEFAULT_LOGO = "data:image/jpeg;base64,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";
+const DEFAULT_DATA = {"v":1797677545778,"settings":{"name":"WAZZUPDOG","sub":"JUFFAIR & HAMALA SCHEDULE","team":true,"tf":"12","logo":null,"pw":{"a":"63438646d880e0c43f115cbbf72f2001d7bd6d467d8724582765a98ca3d4cbf4","J":"ffd78b49514de5672f1480d30432db253a126e4eb418407028a7ca1fe5a2ce81","H":"ffd78b49514de5672f1480d30432db253a126e4eb418407028a7ca1fe5a2ce81","ALL":"2b4a09832128968eaf5284322b1a02e9eb6f8222b89d8e4e40f43b10694a8ae9"}},"emps":[{"id":"m1","name":"Michael","b":"J","active":true,"tpl":{"off":0,"mode":"off","s":"20:00","h":9,"hs":"","sp":0,"a":2,"gap":1}},{"id":"m2","name":"Nico","b":"J","active":true,"tpl":{"off":1,"mode":"off","s":"20:00","h":9,"hs":"","sp":0,"a":2,"gap":1}},{"id":"m3","name":"Kenth","b":"J","active":true,"tpl":{"off":2,"mode":"off","s":"20:00","h":9,"hs":"","sp":0,"a":2,"gap":1}},{"id":"s1","name":"","b":"J","active":true,"tpl":{"off":null,"mode":"off","s":"20:00","h":9,"hs":"","sp":0,"a":2,"gap":1}},{"id":"s2","name":"","b":"J","active":true,"tpl":{"off":null,"mode":"off","s":"20:00","h":9,"hs":"","sp":0,"a":2,"gap":1}},{"id":"h1","name":"Abdelrhmen","b":"H","active":true,"tpl":{"off":3,"mode":"half","s":"12:00","h":9,"hs":"","sp":0,"a":2,"gap":1}},{"id":"h2","name":"Gerome","b":"H","active":true,"tpl":{"off":4,"mode":"half","s":"17:00","h":12,"hs":"","sp":0,"a":2,"gap":1}},{"id":"s3","name":"","b":"H","active":true,"tpl":{"off":null,"mode":"off","s":"12:00","h":9,"hs":"","sp":0,"a":2,"gap":1}},{"id":"s4","name":"","b":"H","active":true,"tpl":{"off":null,"mode":"off","s":"12:00","h":9,"hs":"","sp":0,"a":2,"gap":1}}],"months":[{"k":"2026-12","ot0":{},"paid":{},"days":[{"d":"2026-12-01","n":"","c":{"m1":{"t":"w","g":[["20:00","05:00"]]},"m2":{"t":"w","g":[["20:00","05:00"]]},"m3":{"t":"off"},"h1":{"t":"w","g":[["12:00","21:00"]]},"h2":{"t":"w","g":[["17:00","05:00"]]}}},{"d":"2026-12-02","n":"","c":{"m1":{"t":"w","g":[["20:00","05:00"]]},"m2":{"t":"w","g":[["20:00","05:00"]]},"m3":{"t":"w","g":[["20:00","05:00"]]},"h1":{"t":"w","g":[["12:00","16:30"]],"h":1},"h2":{"t":"w","g":[["17:00","05:00"]]}}},{"d":"2026-12-03","n":"","c":{"m1":{"t":"w","g":[["20:00","05:00"]]},"m2":{"t":"w","g":[["20:00","05:00"]]},"m3":{"t":"w","g":[["20:00","05:00"]]},"h1":{"t":"w","g":[["12:00","21:00"]]},"h2":{"t":"w","g":[["17:00","23:00"]],"h":1}}},{"d":"2026-12-04","n":"","c":{"m1":{"t":"w","g":[["20:00","05:00"]]},"m2":{"t":"w","g":[["20:00","05:00"]]},"m3":{"t":"w","g":[["20:00","05:00"]]},"h1":{"t":"w","g":[["12:00","21:00"]]},"h2":{"t":"w","g":[["17:00","05:00"]]}}},{"d":"2026-12-05","n":"","c":{"m1":{"t":"w","g":[["20:00","05:00"]]},"m2":{"t":"w","g":[["20:00","05:00"]]},"m3":{"t":"w","g":[["20:00","05:00"]]},"h1":{"t":"w","g":[["12:00","21:00"]]},"h2":{"t":"w","g":[["17:00","05:00"]]}}},{"d":"2026-12-06","n":"","c":{"m1":{"t":"off"},"m2":{"t":"w","g":[["20:00","05:00"]]},"m3":{"t":"w","g":[["20:00","05:00"]]},"h1":{"t":"w","g":[["12:00","21:00"]]},"h2":{"t":"w","g":[["17:00","05:00"]]}}},{"d":"2026-12-07","n":"","c":{"m1":{"t":"w","g":[["20:00","05:00"]]},"m2":{"t":"off"},"m3":{"t":"w","g":[["20:00","05:00"]]},"h1":{"t":"w","g":[["12:00","21:00"]]},"h2":{"t":"w","g":[["17:00","05:00"]]}}},{"d":"2026-12-08","n":"","c":{"m1":{"t":"w","g":[["20:00","05:00"]]},"m2":{"t":"w","g":[["20:00","05:00"]]},"m3":{"t":"off"},"h1":{"t":"w","g":[["12:00","21:00"]]},"h2":{"t":"w","g":[["17:00","05:00"]]}}},{"d":"2026-12-09","n":"","c":{"m1":{"t":"w","g":[["20:00","05:00"]]},"m2":{"t":"w","g":[["20:00","05:00"]]},"m3":{"t":"w","g":[["20:00","05:00"]]},"h1":{"t":"w","g":[["12:00","16:30"]],"h":1},"h2":{"t":"w","g":[["17:00","05:00"]]}}},{"d":"2026-12-10","n":"","c":{"m1":{"t":"w","g":[["20:00","05:00"]]},"m2":{"t":"w","g":[["20:00","05:00"]]},"m3":{"t":"w","g":[["20:00","05:00"]]},"h1":{"t":"w","g":[["12:00","21:00"]]},"h2":{"t":"w","g":[["17:00","23:00"]],"h":1}}},{"d":"2026-12-11","n":"","c":{"m1":{"t":"w","g":[["20:00","05:00"]]},"m2":{"t":"w","g":[["20:00","05:00"]]},"m3":{"t":"w","g":[["20:00","05:00"]]},"h1":{"t":"w","g":[["12:00","21:00"]]},"h2":{"t":"w","g":[["17:00","05:00"]]}}},{"d":"2026-12-12","n":"","c":{"m1":{"t":"w","g":[["20:00","05:00"]]},"m2":{"t":"w","g":[["20:00","05:00"]]},"m3":{"t":"w","g":[["20:00","05:00"]]},"h1":{"t":"w","g":[["12:00","21:00"]]},"h2":{"t":"w","g":[["17:00","05:00"]]}}},{"d":"2026-12-13","n":"","c":{"m1":{"t":"off"},"m2":{"t":"w","g":[["20:00","05:00"]]},"m3":{"t":"w","g":[["20:00","05:00"]]},"h1":{"t":"w","g":[["12:00","21:00"]]},"h2":{"t":"w","g":[["17:00","05:00"]]}}},{"d":"2026-12-14","n":"","c":{"m1":{"t":"w","g":[["20:00","05:00"]]},"m2":{"t":"off"},"m3":{"t":"w","g":[["20:00","05:00"]]},"h1":{"t":"w","g":[["12:00","21:00"]]},"h2":{"t":"w","g":[["17:00","05:00"]]}}},{"d":"2026-12-15","n":"","c":{"m1":{"t":"w","g":[["20:00","05:00"]]},"m2":{"t":"w","g":[["20:00","05:00"]]},"m3":{"t":"off"},"h1":{"t":"w","g":[["12:00","21:00"]]},"h2":{"t":"w","g":[["17:00","05:00"]]}}},{"d":"2026-12-16","n":"","c":{"m1":{"t":"w","g":[["20:00","05:00"]]},"m2":{"t":"w","g":[["20:00","05:00"]]},"m3":{"t":"w","g":[["20:00","05:00"]]},"h1":{"t":"w","g":[["12:00","16:30"]],"h":1},"h2":{"t":"w","g":[["17:00","05:00"]]}}},{"d":"2026-12-17","n":"","c":{"m1":{"t":"w","g":[["20:00","05:00"]]},"m2":{"t":"w","g":[["20:00","05:00"]]},"m3":{"t":"w","g":[["20:00","05:00"]]},"h1":{"t":"w","g":[["12:00","21:00"]]},"h2":{"t":"w","g":[["17:00","23:00"]],"h":1}}},{"d":"2026-12-18","n":"","c":{"m1":{"t":"w","g":[["20:00","05:00"]]},"m2":{"t":"w","g":[["20:00","05:00"]]},"m3":{"t":"w","g":[["20:00","05:00"]]},"h1":{"t":"w","g":[["12:00","21:00"]]},"h2":{"t":"w","g":[["17:00","05:00"]]}}},{"d":"2026-12-19","n":"","c":{"m1":{"t":"w","g":[["20:00","05:00"]]},"m2":{"t":"w","g":[["20:00","05:00"]]},"m3":{"t":"w","g":[["20:00","05:00"]]},"h1":{"t":"w","g":[["12:00","21:00"]]},"h2":{"t":"w","g":[["17:00","05:00"]]}}},{"d":"2026-12-20","n":"","c":{"m1":{"t":"off"},"m2":{"t":"w","g":[["20:00","05:00"]]},"m3":{"t":"w","g":[["20:00","05:00"]]},"h1":{"t":"w","g":[["12:00","21:00"]]},"h2":{"t":"w","g":[["17:00","05:00"]]}}},{"d":"2026-12-21","n":"","c":{"m1":{"t":"w","g":[["20:00","05:00"]]},"m2":{"t":"off"},"m3":{"t":"w","g":[["20:00","05:00"]]},"h1":{"t":"w","g":[["12:00","21:00"]]},"h2":{"t":"w","g":[["17:00","05:00"]]}}},{"d":"2026-12-22","n":"","c":{"m1":{"t":"w","g":[["20:00","05:00"]]},"m2":{"t":"w","g":[["20:00","05:00"]]},"m3":{"t":"off"},"h1":{"t":"w","g":[["12:00","21:00"]]},"h2":{"t":"w","g":[["17:00","05:00"]]}}},{"d":"2026-12-23","n":"","c":{"m1":{"t":"w","g":[["20:00","05:00"]]},"m2":{"t":"w","g":[["20:00","05:00"]]},"m3":{"t":"w","g":[["20:00","05:00"]]},"h1":{"t":"w","g":[["12:00","16:30"]],"h":1},"h2":{"t":"w","g":[["17:00","05:00"]]}}},{"d":"2026-12-24","n":"","c":{"m1":{"t":"w","g":[["20:00","05:00"]]},"m2":{"t":"w","g":[["20:00","05:00"]]},"m3":{"t":"w","g":[["20:00","05:00"]]},"h1":{"t":"w","g":[["12:00","21:00"]]},"h2":{"t":"w","g":[["17:00","23:00"]],"h":1}}},{"d":"2026-12-25","n":"","c":{"m1":{"t":"w","g":[["20:00","05:00"]]},"m2":{"t":"w","g":[["20:00","05:00"]]},"m3":{"t":"w","g":[["20:00","05:00"]]},"h1":{"t":"w","g":[["12:00","21:00"]]},"h2":{"t":"w","g":[["17:00","05:00"]]}}},{"d":"2026-12-26","n":"","c":{"m1":{"t":"w","g":[["20:00","05:00"]]},"m2":{"t":"w","g":[["20:00","05:00"]]},"m3":{"t":"w","g":[["20:00","05:00"]]},"h1":{"t":"w","g":[["12:00","21:00"]]},"h2":{"t":"w","g":[["17:00","05:00"]]}}},{"d":"2026-12-27","n":"","c":{"m1":{"t":"off"},"m2":{"t":"w","g":[["20:00","05:00"]]},"m3":{"t":"w","g":[["20:00","05:00"]]},"h1":{"t":"w","g":[["12:00","21:00"]]},"h2":{"t":"w","g":[["17:00","05:00"]]}}},{"d":"2026-12-28","n":"","c":{"m1":{"t":"w","g":[["20:00","05:00"]]},"m2":{"t":"off"},"m3":{"t":"w","g":[["20:00","05:00"]]},"h1":{"t":"w","g":[["12:00","21:00"]]},"h2":{"t":"w","g":[["17:00","05:00"]]}}},{"d":"2026-12-29","n":"","c":{"m1":{"t":"w","g":[["20:00","05:00"]]},"m2":{"t":"w","g":[["20:00","05:00"]]},"m3":{"t":"off"},"h1":{"t":"w","g":[["12:00","21:00"]]},"h2":{"t":"w","g":[["17:00","05:00"]]}}},{"d":"2026-12-30","n":"","c":{"m1":{"t":"w","g":[["20:00","05:00"]]},"m2":{"t":"w","g":[["20:00","05:00"]]},"m3":{"t":"w","g":[["20:00","05:00"]]},"h1":{"t":"w","g":[["12:00","16:30"]],"h":1},"h2":{"t":"w","g":[["17:00","05:00"]]}}},{"d":"2026-12-31","n":"","c":{"m1":{"t":"w","g":[["20:00","05:00"]]},"m2":{"t":"w","g":[["20:00","05:00"]]},"m3":{"t":"w","g":[["20:00","05:00"]]},"h1":{"t":"w","g":[["12:00","21:00"]]},"h2":{"t":"w","g":[["17:00","23:00"]],"h":1}}}]}]};
+const MAXY = 2040, MINY = 2026, MINK = "2026-12";
+const BR = {J:"#c4271c",H:"#0b8a91"}, BR2 = {J:"#8f160e",H:"#065a5f"};
+const SK = "wzd3.";
+
+/* ---------- i18n ---------- */
+const T = {
+ar:{today:"اليوم",tomorrow:"بكرة",myschedule:"جدولي",team:"الفريق",more:"المزيد",home:"الرئيسية",
+ hello:"أهلاً",J:"الجفير",H:"الهملة",ALL:"كل الفروع",monthLocked:"الجداول بتبدأ من ديسمبر 2026",notes:"ملاحظات",newNote:"ملاحظة جديدة",editNote:"تعديل الملاحظة",noteText:"نص الملاحظة",aud:"موجّهة إلى",audAll:"الكل",pinned:"مثبّتة",pinNote:"تثبيت",unpin:"إلغاء التثبيت",until:"تظهر حتى (اختياري)",noNotes:"مفيش ملاحظات",delNoteQ:"تحذف الملاحظة دي؟", scopeLbl:"تطبيق على",scDay:"اليوم ده فقط",scRest:"باقي أيام الشهر",scWd:"نفس اليوم كل أسبوع",skipOff:"تخطي يوم الإجازة الأسبوعي",daysUpdated:"يوم اتحدّث", skinClassic:"الأساسي",skinNavy:"كحلي غامق",skinForest:"أخضر غامق",skinPlum:"بنفسجي",skinGraphite:"أسود",branchColors:"ألوان الفروع", cloudTitle:"النشر التلقائي عبر الإنترنت",cloudSub:"لما يكون فيه نت، أي تعديل بتعمله بيتنشر لوحده ويوصل للموظفين خلال دقيقة تقريباً. بدون نت التطبيق بيشتغل على آخر تحديث عند الموظف.",ghRepo:"مستودع GitHub (اسم المستخدم/اسم المستودع)",ghBranch:"الفرع (branch)",ghToken:"رمز الوصول (Token)",cloudSaveTest:"حفظ واختبار",pushNow:"نشر الآن",cloudHelp:"طريقة التجهيز",cloudOk:"تم النشر",cloudPending:"جارٍ النشر…",cloudErr:"تعذّر النشر",cloudOffline:"بدون إنترنت — هيتنشر لما يرجع",cloudConnected:"الاتصال شغال",cloudNone:"النشر التلقائي غير مفعّل",lastSync:"آخر تحديث",syncNow:"تحديث الآن",remoteNewer:"في نسخة أحدث منشورة من جهاز تاني. تحمّلها؟", cloudSteps:"1) افتح github.com وسجّل حساب مجاني.\n2) أنشئ مستودع جديد (Public) واسمه مثلاً wazzupdog.\n3) ارفع كل ملفات مجلد التطبيق على المستودع (Add file ← Upload files).\n4) من Settings ← Pages: اختار Deploy from a branch ← main ← Save. هتاخد رابط التطبيق.\n5) من Settings (حسابك) ← Developer settings ← Fine-grained tokens ← Generate: اختار المستودع ده فقط، وصلاحية Contents: Read and write.\n6) ارجع هنا واكتب: اسم المستودع والـ Token ثم «حفظ واختبار».\nالموظفين يفتحوا رابط الـ Pages ويثبّتوه، وأي نشر بيوصلهم لوحده.", installGuide:"تثبيت التطبيق على الموبايل",installApp:"تثبيت",iosSteps:"آيفون (Safari): اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».",androidSteps:"أندرويد (Chrome): اضغط ⋮ ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».",allSub:"عرض فقط للفرعين",pwAll:"كلمة سر كل الفروع (عرض فقط)",offMode:"نوع الإجازة",fullOff:"يوم كامل",halfOffDay:"نصف يوم",halfStart:"بداية نصف اليوم",splitHalf:"تقسيم نصف اليوم (يشتغل شوية، راحة، ثم يكمل)",part1:"الجزء الأول (ساعات)",gapH:"مدة الراحة (ساعات)",halfPrev:"نصف اليوم",undo:"تراجع",undone:"تم التراجع",roster:"مين شغال",viewOnly:"عرض فقط",thisWeek:"الأسبوع ده",ver:"الإصدار",branchTitle:"اختار الفرع",branchSub:"كل فرع له كلمة سر",branchPw:"كلمة سر الفرع",
+ pickTitle:"اختار اسمك",pickSub:"اختار اسمك علشان تشوف جدولك",noStaff:"مفيش موظفين في الفرع ده",admin:"دخول المدير",
+ working:"شغل",off:"OFF",half:"½ OFF",absent:"غياب",noSched:"مفيش جدول لليوم ده",dayOff:"إجازة (OFF)",
+ onShift:"في الشغل دلوقتي",startsIn:"يبدأ بعد",endsIn:"ينتهي بعد",finished:"خلّص شغل النهارده",
+ h:"س",m:"د",workDays:"أيام شغل",offDays:"أيام OFF",hours:"ساعات",ot:"O.T",paid:"مدفوع",remaining:"المتبقي",
+ lastUpdate:"آخر تحديث للجدول",changes:"تغييرات في جدولك",dismiss:"تمام",next7:"الأيام الجاية",thisMonth:"إحصائيات الشهر",
+ notPub:"الجدول ده لسه ما اتنشرش من المدير",
+ lang:"English",langLbl:"اللغة",switchBranch:"تغيير الفرع / الموظف",importUpd:"استيراد تحديث من ملف",apply:"تطبيق",installApp:"تثبيت التطبيق",
+ installTip:"من قائمة المتصفح اختار «إضافة إلى الشاشة الرئيسية» علشان يشتغل زي أي تطبيق.",
+ offlineOk:"التطبيق شغال بدون إنترنت",theme:"المظهر",auto:"تلقائي",light:"فاتح",dark:"داكن",
+ enterPw:"ادخل كلمة السر",wrongPw:"كلمة السر غلط",cancel:"إلغاء",ok:"تأكيد",save:"حفظ",del:"حذف",close:"إغلاق",
+ lockout:"محاولات كتير. استنى شوية",
+ adminMode:"وضع المدير",exitAdmin:"خروج",grid:"الجدول",staff:"الموظفين",publish:"النشر",settings:"الإعدادات",
+ pickYear:"اختار السنة",pickMonth:"اختار الشهر",back:"رجوع",prev:"السابق",next:"التالي",
+ edit:"تعديل",type:"النوع",from:"من",to:"إلى",branch:"الفرع",addSeg:"إضافة فترة (وردية مقسومة)",removeSeg:"حذف",halfOff:"نصف يوم OFF",
+ quick:"أوقات سريعة",clear:"مسح الخانة",copy:"نسخ",paste:"لصق",copied:"اتنسخت",pasted:"اتلصقت",
+ needTimes:"ادخل وقت البداية والنهاية",saved:"محفوظ تلقائياً",dayNote:"ملاحظة اليوم",dayNoteHint:"مثلاً: EVENT",note:"ملاحظة",
+ calcHours:"ساعات الشغل",calcOt:"O.T / خصم",ovLbl:"تعديل O.T يدوي (اختياري — سيبه فاضي للحساب التلقائي)",
+ otRule:"المطلوب {h} ساعات في اليوم. الزيادة = O.T والنقص بيتخصم تلقائي.",
+ regen:"إعادة توليد الشهر من الجداول الأسبوعية",regenConfirm:"هيتم ملء الخانات التلقائية بالجدول الأسبوعي لكل موظف (التعديلات اليدوية بتفضل زي ما هي). متأكد؟",regenDone:"تم تحديث الشهر",
+ newMonthMade:"اتعمل الشهر تلقائياً من الجداول الأسبوعية",
+ balance:"الرصيد والمدفوع",openBal:"رصيد O.T من الشهر اللي فات",paidOT:"O.T المدفوع",
+ addEmp:"إضافة موظف",empName:"الاسم",empBranch:"الفرع",active:"ظاهر للموظفين",weeklyOff:"يوم الإجازة الأسبوعي",noneOff:"بدون",
+ defStart:"بداية الوردية المعتادة",shiftH:"ساعات الشغل في اليوم",tplHint:"أي تغيير هنا بيتطبق على الجدول من النهارده لقدام تلقائياً (الخانات اللي عدلتها بإيدك مبتتغيرش).",
+ tplApplied:"اتطبق على الجدول من النهارده",slot:"خانة فاضية",slotHint:"اضغط لإضافة موظف",confirmDelEmp:"تحذف الموظف ده وكل جدوله؟",nameReq:"اكتب الاسم",moveUp:"فوق",moveDown:"تحت",
+ pubTitle:"إرسال التحديث للموظفين",pubSub:"التطبيق بيشتغل بدون إنترنت، فالتحديث بيتبعت للموظفين كرابط أو ملف، وبيتخزن عندهم ويفضل شغال.",
+ whatsapp:"إرسال عبر واتساب",copyLink:"نسخ الرابط",shareFile:"مشاركة ملف التحديث",dlFile:"تنزيل ملف الجدول",linkCopied:"اتنسخ الرابط",
+ fileHint:"الملف ده يتفتح عند الموظف من «المزيد ← استيراد تحديث». ولو رفعته باسم schedule.json جنب التطبيق على الاستضافة، الموظفين هيتحدثوا لوحدهم أول ما يكون عندهم إنترنت.",
+ linkNeedsHost:"الرابط ده يشتغل بس لما التطبيق يكون مرفوع على استضافة (مش مفتوح كملف).",logoNote:"الشعار المخصص بيوصل بالملف، مش بالرابط.",
+ msgUpdate:"تم تحديث جدول WAZZUPDOG. افتح الرابط ده علشان يتحدث جدولك:",
+ applyTitle:"تحديث جدول جديد",applyBody:"وصلك جدول محدّث. تطبّق التحديث؟",applyBtn:"تطبيق التحديث",applied:"تم تحديث الجدول",olderFile:"الملف ده أقدم من اللي عندك. تستبدل برضه؟",badFile:"الملف مش صالح",upToDate:"جدولك على آخر تحديث",updated:"آخر تعديل",
+ exportTitle:"تصدير وطباعة",exPrint:"طباعة / حفظ PDF",exExcel:"تصدير Excel",exMonth:"الشهر ده",exYear:"السنة كلها",exScope:"النطاق",exDone:"اتجهز الملف",exPdfHint:"في نافذة الطباعة اختار «حفظ كـ PDF».",
+ xDate:"التاريخ",xDay:"اليوم",xShift:"الوردية",xHours:"الساعات",xOt:"O.T",xRem:"المتبقي",xPaid:"مدفوع",xOff:"أيام OFF",xTot:"الإجمالي",
+ general:"عام",appName:"اسم التطبيق",appSub:"العنوان الفرعي",logo:"الشعار",changeLogo:"تغيير الشعار",resetLogo:"الشعار الأصلي",
+ timeFmt:"صيغة الوقت",tf12:"12 ساعة",tf24:"24 ساعة",teamView:"السماح للموظفين برؤية جدول فرعهم",
+ security:"كلمات السر",pwAdmin:"كلمة سر المدير",pwJ:"كلمة سر فرع الجفير",pwH:"كلمة سر فرع الهملة",changePw:"تغيير",newPw:"كلمة السر الجديدة",pw2:"أعد كتابتها",pwShort:"كلمة السر 4 حروف على الأقل",pwMismatch:"مش متطابقتين",pwChanged:"تم تغيير كلمة السر",
+ pwNote:"كلمات سر الفروع بتوصل للموظفين مع «النشر». البيانات مخزنة على كل جهاز علشان التطبيق يشتغل بدون إنترنت، فالحماية هنا لمنع الدخول العادي مش حماية سيرفر.",
+ backup:"النسخ الاحتياطي",autoBackups:"نسخ تلقائية",restore:"استرجاع",exportBackup:"تنزيل نسخة احتياطية",importBackup:"استيراد نسخة",restored:"تم الاسترجاع",noBackups:"مفيش نسخ لسه",
+ reset:"استرجاع البيانات الأصلية",confirmReset:"هيتم مسح كل التعديلات والرجوع للبيانات الأصلية. متأكد؟",delMonth:"حذف الشهر",confirmDelMonth:"تحذف الشهر ده بكل بياناته؟",
+ offTotal:"OFF",paidTotal:"مدفوع",remTotal:"المتبقي",otTotal:"O.T",date:"التاريخ",months:"الشهور",
+ pickEmpFirst:"اختار الموظف الأول",
+},
+en:{today:"Today",tomorrow:"Tomorrow",myschedule:"My schedule",team:"Team",more:"More",home:"Home",
+ hello:"Hello",J:"Juffair",H:"Hamala",ALL:"All branches",monthLocked:"Schedules start from December 2026",notes:"Notes",newNote:"New note",editNote:"Edit note",noteText:"Note text",aud:"Addressed to",audAll:"Everyone",pinned:"Pinned",pinNote:"Pin",unpin:"Unpin",until:"Show until (optional)",noNotes:"No notes",delNoteQ:"Delete this note?", scopeLbl:"Apply to",scDay:"This day only",scRest:"Rest of the month",scWd:"Same weekday every week",skipOff:"Skip the weekly day off",daysUpdated:"days updated", skinClassic:"Classic",skinNavy:"Dark navy",skinForest:"Dark green",skinPlum:"Plum",skinGraphite:"Black",branchColors:"Branch colours", cloudTitle:"Automatic online publishing",cloudSub:"When online, every edit is published automatically and reaches employees in about a minute. Offline, the app keeps working on the last update each phone has.",ghRepo:"GitHub repository (username/repository)",ghBranch:"Branch",ghToken:"Access token",cloudSaveTest:"Save & test",pushNow:"Publish now",cloudHelp:"How to set up",cloudOk:"Published",cloudPending:"Publishing…",cloudErr:"Publishing failed",cloudOffline:"Offline — will publish when back online",cloudConnected:"Connection works",cloudNone:"Automatic publishing is off",lastSync:"Last update",syncNow:"Update now",remoteNewer:"A newer version was published from another device. Load it?", cloudSteps:"1) Create a free account at github.com.\n2) Create a new Public repository, e.g. wazzupdog.\n3) Upload all files of the app folder (Add file → Upload files).\n4) Settings → Pages: Deploy from a branch → main → Save. You get the app link.\n5) Account Settings → Developer settings → Fine-grained tokens → Generate: pick only this repository, permission Contents: Read and write.\n6) Come back here, enter the repository name and token, then “Save & test”.\nEmployees open the Pages link and install it; every publish reaches them automatically.", installGuide:"Install the app on your phone",installApp:"Install",iosSteps:"iPhone (Safari): tap Share, then “Add to Home Screen”.",androidSteps:"Android (Chrome): tap ⋮ then “Install app” or “Add to Home screen”.",allSub:"View only, both branches",pwAll:"All-branches password (view only)",offMode:"Day-off type",fullOff:"Full day",halfOffDay:"Half day",halfStart:"Half-day start",splitHalf:"Split the half day (work a little, break, then continue)",part1:"First part (hours)",gapH:"Break length (hours)",halfPrev:"Half day",undo:"Undo",undone:"Undone",roster:"Who is working",viewOnly:"View only",thisWeek:"This week",ver:"Version",branchTitle:"Choose your branch",branchSub:"Each branch has its own password",branchPw:"Branch password",
+ pickTitle:"Choose your name",pickSub:"Pick your name to see your schedule",noStaff:"No staff in this branch",admin:"Manager login",
+ working:"Work",off:"OFF",half:"½ OFF",absent:"Absent",noSched:"No schedule for this day",dayOff:"Day off",
+ onShift:"On shift now",startsIn:"Starts in",endsIn:"Ends in",finished:"Shift finished for today",
+ h:"h",m:"m",workDays:"Work days",offDays:"OFF days",hours:"Hours",ot:"O.T",paid:"Paid",remaining:"Remaining",
+ lastUpdate:"Schedule last updated",changes:"Changes in your schedule",dismiss:"Got it",next7:"Coming days",thisMonth:"Month summary",
+ notPub:"The manager hasn't published this month yet",
+ lang:"العربية",langLbl:"Language",switchBranch:"Switch branch / employee",importUpd:"Import update from file",apply:"Apply",installApp:"Install app",
+ installTip:"Use your browser menu → “Add to Home Screen” to install it like a normal app.",
+ offlineOk:"The app works offline",theme:"Appearance",auto:"Auto",light:"Light",dark:"Dark",
+ enterPw:"Enter password",wrongPw:"Wrong password",cancel:"Cancel",ok:"Confirm",save:"Save",del:"Delete",close:"Close",
+ lockout:"Too many attempts. Please wait",
+ adminMode:"Manager mode",exitAdmin:"Exit",grid:"Schedule",staff:"Staff",publish:"Publish",settings:"Settings",
+ pickYear:"Choose year",pickMonth:"Choose month",back:"Back",prev:"Previous",next:"Next",
+ edit:"Edit",type:"Type",from:"From",to:"To",branch:"Branch",addSeg:"Add period (split shift)",removeSeg:"Remove",halfOff:"Half day OFF",
+ quick:"Quick times",clear:"Clear cell",copy:"Copy",paste:"Paste",copied:"Copied",pasted:"Pasted",
+ needTimes:"Enter start and end time",saved:"Saved automatically",dayNote:"Day note",dayNoteHint:"e.g. EVENT",note:"Note",
+ calcHours:"Worked",calcOt:"O.T / deduction",ovLbl:"Manual O.T override (optional — leave empty for automatic)",
+ otRule:"{h} hours required per day. Extra = O.T, less is deducted automatically.",
+ regen:"Rebuild month from weekly schedules",regenConfirm:"Automatic cells will be refilled from each employee's weekly schedule (your manual edits stay). Continue?",regenDone:"Month updated",
+ newMonthMade:"Month created automatically from weekly schedules",
+ balance:"Balance & paid",openBal:"O.T balance from previous month",paidOT:"Paid O.T",
+ addEmp:"Add employee",empName:"Name",empBranch:"Branch",active:"Visible to employees",weeklyOff:"Weekly day off",noneOff:"None",
+ defStart:"Usual shift start",shiftH:"Working hours per day",tplHint:"Any change here applies automatically to the schedule from today onward (cells you edited by hand are kept).",
+ tplApplied:"Applied to the schedule from today",slot:"Empty slot",slotHint:"Tap to add an employee",confirmDelEmp:"Delete this employee and their whole schedule?",nameReq:"Enter a name",moveUp:"Up",moveDown:"Down",
+ pubTitle:"Send the update to employees",pubSub:"The app works offline, so updates travel to employees as a link or a file. They are stored on each phone and keep working offline.",
+ whatsapp:"Send via WhatsApp",copyLink:"Copy link",shareFile:"Share update file",dlFile:"Download schedule file",linkCopied:"Link copied",
+ fileHint:"Employees open this file from “More → Import update”. If you upload it as schedule.json next to the app on your hosting, phones update themselves whenever they get internet.",
+ linkNeedsHost:"The link only works when the app is hosted online (not opened as a plain file).",logoNote:"A custom logo travels with the file, not with the link.",
+ msgUpdate:"The WAZZUPDOG schedule was updated. Open this link to update yours:",
+ applyTitle:"New schedule update",applyBody:"An updated schedule arrived. Apply it?",applyBtn:"Apply update",applied:"Schedule updated",olderFile:"This file is older than yours. Replace anyway?",badFile:"Invalid file",upToDate:"Your schedule is up to date",updated:"Last edit",
+ exportTitle:"Export & print",exPrint:"Print / save PDF",exExcel:"Export Excel",exMonth:"This month",exYear:"Whole year",exScope:"Scope",exDone:"File ready",exPdfHint:"In the print dialog choose “Save as PDF”.",
+ xDate:"Date",xDay:"Day",xShift:"Shift",xHours:"Hours",xOt:"O.T",xRem:"Remaining",xPaid:"Paid",xOff:"OFF days",xTot:"Total",
+ general:"General",appName:"App name",appSub:"Subtitle",logo:"Logo",changeLogo:"Change logo",resetLogo:"Original logo",
+ timeFmt:"Time format",tf12:"12-hour",tf24:"24-hour",teamView:"Let employees see their branch schedule",
+ security:"Passwords",pwAdmin:"Manager password",pwJ:"Juffair branch password",pwH:"Hamala branch password",changePw:"Change",newPw:"New password",pw2:"Repeat it",pwShort:"At least 4 characters",pwMismatch:"Passwords don't match",pwChanged:"Password changed",
+ pwNote:"Branch passwords reach employees with “Publish”. Data is stored on each device so the app works offline — this protects against casual access, it is not server-side security.",
+ backup:"Backup",autoBackups:"Automatic backups",restore:"Restore",exportBackup:"Download backup",importBackup:"Import backup",restored:"Restored",noBackups:"No backups yet",
+ reset:"Restore original data",confirmReset:"This erases all edits and restores the original data. Sure?",delMonth:"Delete month",confirmDelMonth:"Delete this month and all its data?",
+ offTotal:"OFF",paidTotal:"Paid",remTotal:"Remaining",otTotal:"O.T",date:"Date",months:"Months",
+ pickEmpFirst:"Choose an employee first",
+}};
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const clone = o => JSON.parse(JSON.stringify(o));
+const pad = n => String(n).padStart(2,"0");
+const mem = {};
+const LS = {
+  get(k,d){ k=SK+k; try{ const v=localStorage.getItem(k); return v==null?(k in mem?mem[k]:d):JSON.parse(v);}catch(e){return k in mem?mem[k]:d;} },
+  set(k,v){ k=SK+k; mem[k]=v; try{ localStorage.setItem(k,JSON.stringify(v)); return true;}catch(e){ return false; } }
+};
+const K256=new Uint32Array([0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]);
+function sha256hex(msg){
+  const m=new TextEncoder().encode(msg), l=m.length, n=((l+9+63)>>6)<<6, buf=new Uint8Array(n); buf.set(m); buf[l]=0x80;
+  const dv=new DataView(buf.buffer); dv.setUint32(n-4,(l*8)>>>0); dv.setUint32(n-8,Math.floor(l*8/4294967296));
+  let h=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]; const w=new Uint32Array(64);
+  const rr=(x,k)=>(x>>>k)|(x<<(32-k));
+  for(let i=0;i<n;i+=64){
+    for(let j=0;j<16;j++) w[j]=dv.getUint32(i+j*4);
+    for(let j=16;j<64;j++){ const a=w[j-15],c=w[j-2]; w[j]=(w[j-16]+(rr(a,7)^rr(a,18)^(a>>>3))+w[j-7]+(rr(c,17)^rr(c,19)^(c>>>10)))>>>0; }
+    let [a,b,c,d,e,f,g,hh]=h;
+    for(let j=0;j<64;j++){
+      const t1=(hh+(rr(e,6)^rr(e,11)^rr(e,25))+((e&f)^(~e&g))+K256[j]+w[j])>>>0;
+      const t2=((rr(a,2)^rr(a,13)^rr(a,22))+((a&b)^(a&c)^(b&c)))>>>0;
+      hh=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0;
+    }
+    h=[a,b,c,d,e,f,g,hh].map((v,k)=>(h[k]+v)>>>0);
+  }
+  return h.map(v=>v.toString(16).padStart(8,"0")).join("");
+}
+const hashPw = p => sha256hex("wzd:"+String(p).trim());
+
+/* ---------- state ---------- */
+let D = LS.get("data", null);
+if(!D || !Array.isArray(D.emps) || !Array.isArray(D.months)) D = clone(DEFAULT_DATA);
+function shade(hex,f){ const n=parseInt(hex.slice(1),16); return "#"+[n>>16,(n>>8)&255,n&255].map(x=>Math.max(0,Math.min(255,Math.round(x*(1+f)))).toString(16).padStart(2,"0")).join(""); }
+function applyColors(){ const c=D.settings.colors; BR.J=c.J; BR.H=c.H; BR2.J=shade(c.J,-.35); BR2.H=shade(c.H,-.35); }
+function normalize(){
+  D.settings = Object.assign({name:"WAZZUPDOG",sub:"JUFFAIR & HAMALA SCHEDULE",team:true,tf:"12",logo:null}, D.settings||{});
+  D.settings.pw = Object.assign({}, DEFAULT_DATA.settings.pw, D.settings.pw||{});
+  D.settings.colors = Object.assign({J:"#c4271c",H:"#0b8a91"}, D.settings.colors||{});
+  D.notes = Array.isArray(D.notes)?D.notes:[];
+  D.months = D.months.filter(m=>m.k>=MINK);
+  applyColors();
+  D.emps.forEach(e=>{ e.tpl=Object.assign({off:null,mode:"off",s:e.b==="H"?"12:00":"20:00",h:9,hs:"",sp:0,a:2,gap:1},e.tpl||{}); if(e.active===undefined) e.active=true; });
+}
+normalize();
+let P = Object.assign({lang:"ar",branch:null,access:null,emp:null,theme:"auto",skin:"classic",changes:null,seen:{},gh:{repo:"",branch:"main",token:""},pendingPush:false,lastSync:0}, LS.get("prefs",{}));
+const S = {tab:"home", month:null, admin:false, fails:0, lockUntil:0};
+let CLIP=null, deferredInstall=null;
+
+const t = k => (T[P.lang]&&T[P.lang][k]) ?? T.en[k] ?? k;
+const L = () => P.lang==="ar" ? "ar-u-nu-latn-ca-gregory" : "en-GB";
+const logoSrc = () => D.settings.logo || DEFAULT_LOGO;
+const branchName = b => t(b);
+const ecol = e => BR[e.b]||"#777";
+
+let saveTimer=null;
+function persist(){ LS.set("data",D); flashSaved(); }
+function save(){ clearTimeout(saveTimer); saveTimer=setTimeout(()=>{saveTimer=null;persist();},250); }
+function touch(){ maybeSnapshot(); D.v=Date.now(); save(); schedulePush(); }
+function flushSave(){ if(saveTimer){ clearTimeout(saveTimer); saveTimer=null; LS.set("data",D); } }
+function savePrefs(){ LS.set("prefs",P); }
+function flashSaved(){ const e=$("#savedTag"); if(!e) return; e.classList.add("on"); clearTimeout(flashSaved.t); flashSaved.t=setTimeout(()=>e.classList.remove("on"),1400); }
+let snapAt=LS.get("snapAt",0);
+function snapNow(){ const snaps=LS.get("snaps",[]); snaps.unshift({t:Date.now(),data:LS.get("data",D)}); LS.set("snaps",snaps.slice(0,8)); snapAt=Date.now(); LS.set("snapAt",snapAt); }
+function maybeSnapshot(){ if(!S.admin) return; if(Date.now()-snapAt<5*60*1000) return; snapNow(); }
+addEventListener("pagehide",flushSave); document.addEventListener("visibilitychange",()=>{ if(document.hidden) flushSave(); });
+
+/* ---------- people / time helpers ---------- */
+const emp = id => D.emps.find(e=>e.id===id);
+const named = () => D.emps.filter(e=>e.name);
+const activeIn = b => D.emps.filter(e=>e.name && e.active!==false && (!b||e.b===b));
+const byBranch = list => [...list.filter(e=>e.b==="J"),...list.filter(e=>e.b==="H")];
+const toMin = s => { const [h,m]=s.split(":").map(Number); return h*60+m; };
+const addMin = (s,m) => { const x=((toMin(s)+m)%1440+1440)%1440; return pad(Math.floor(x/60))+":"+pad(x%60); };
+const dur = (s,e) => { const a=toMin(s), b=toMin(e); return b>a ? b-a : b+1440-a; };
+function fmtT(s, small){
+  const [h,m]=s.split(":").map(Number);
+  if(D.settings.tf==="24") return `${pad(h)}:${pad(m)}`;
+  const ap = h>=12 ? (P.lang==="ar"?"م":"PM") : (P.lang==="ar"?"ص":"AM");
+  const h12 = h%12||12;
+  return small ? `${h12}:${pad(m)}<small>${ap}</small>` : `${h12}:${pad(m)} ${ap}`;
+}
+const rng=(a,b,sm)=>`<span class="rng"><span class="num">${fmtT(a,sm)}</span><i>→</i><span class="num">${fmtT(b,sm)}</span></span>`;
+const fmtDur = min => { const h=Math.floor(min/60), m=Math.round(min%60); return `${h}${t("h")}${m?` ${m}${t("m")}`:""}`; };
+const segsOf = e => (e && e.t==="w" && e.g) ? e.g : [];
+const entryMin = e => segsOf(e).reduce((a,g)=>a+dur(g[0],g[1]),0);
+const fmtNum = n => (n>0?"+":"")+(Math.round(n*100)/100);
+function otOf(e,en){ // automatic overtime / deduction
+  if(!en || en.t!=="w") return 0;
+  if(en.ov!==undefined && en.ov!==null && en.ov!=="") return +en.ov;
+  const std=((e&&e.tpl&&e.tpl.h)||9)*60, req=en.h?std/2:std;
+  return Math.round((entryMin(en)-req)/60*100)/100;
+}
+const dKey = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parseD = s => { const [y,m,d]=s.split("-").map(Number); return new Date(y,m-1,d); };
+const addDays = (s,n) => { const d=parseD(s); d.setDate(d.getDate()+n); return dKey(d); };
+const todayKey = () => dKey(new Date());
+const fmtDate = (s,o) => new Intl.DateTimeFormat(L(),o).format(parseD(s));
+const wd = (s,style="short") => fmtDate(s,{weekday:style});
+const monthLabel = k => new Intl.DateTimeFormat(L(),{month:"long",year:"numeric"}).format(parseD(k+"-01"));
+const stamp = ts => { const d=new Date(ts); return `<span class="num">${new Intl.DateTimeFormat(L(),{day:"numeric",month:"short",year:"numeric"}).format(d)}</span> <span class="num">${new Intl.DateTimeFormat(L(),{hour:"numeric",minute:"2-digit",hour12:D.settings.tf!=="24"}).format(d)}</span>`; };
+const monthOf = k => D.months.find(m=>m.k===k);
+const dayOf = ds => { const m=monthOf(ds.slice(0,7)); return m && m.days.find(d=>d.d===ds); };
+const entryOf = (ds,id) => { const d=dayOf(ds); return d && d.c[id]; };
+const minYear = () => Math.min(MINY,...D.months.map(m=>+m.k.slice(0,4)));
+
+function monthStats(m,id){
+  const e=emp(id); let w=0,off=0,abs=0,min=0,ot=(m.ot0&&m.ot0[id])||0;
+  m.days.forEach(d=>{const en=d.c[id]; if(!en) return;
+    if(en.t==="w"){w++; min+=entryMin(en); ot+=otOf(e,en);} else if(en.t==="off") off++; else if(en.t==="abs") abs++;});
+  const paid=(m.paid&&m.paid[id])||0;
+  return {w,off,abs,min,ot,paid,rem:ot-paid};
+}
+
+/* ---------- weekly templates (auto schedule) ---------- */
+function halfEntry(tp){
+  const total=Math.round((+tp.h||9)*30), st=tp.hs||tp.s;
+  if(tp.sp){ const a=Math.min(Math.round((+tp.a||2)*60),total-15), gap=Math.round((+tp.gap||1)*60), e1=addMin(st,a), s2=addMin(e1,gap);
+    return {t:"w",g:[[st,e1],[s2,addMin(s2,total-a)]],h:1}; }
+  return {t:"w",g:[[st,addMin(st,total)]],h:1};
+}
+function tplEntry(e,ds){
+  const tp=e.tpl; if(!tp) return null;
+  if(tp.off!==null && tp.off!=="" && tp.off!==undefined && +tp.off===parseD(ds).getDay()) return tp.mode==="half"?halfEntry(tp):{t:"off"};
+  return {t:"w",g:[[tp.s,addMin(tp.s,Math.round((+tp.h||9)*60))]]};
+}
+function fillDays(days,ids,fromKey){
+  let n=0;
+  days.forEach(day=>{ if(fromKey && day.d<fromKey) return;
+    ids.forEach(id=>{ const e=emp(id); if(!e||!e.name||e.active===false) return; const cur=day.c[id]; if(cur&&cur.m) return;
+      const ne=tplEntry(e,day.d); if(ne){ day.c[id]=ne; n++; } }); });
+  return n;
+}
+function applyTpl(ids,fromKey){ let n=0; D.months.forEach(m=>{ n+=fillDays(m.days,ids,fromKey); }); return n; }
+function newMonth(k,mode){
+  const [y,mo]=k.split("-").map(Number), n=new Date(y,mo,0).getDate();
+  const m={k,ot0:{},paid:{},days:[]};
+  const prev=[...D.months].filter(x=>x.k<k).sort((a,b)=>a.k<b.k?-1:1).pop();
+  for(let i=1;i<=n;i++) m.days.push({d:`${k}-${pad(i)}`,n:"",c:{}});
+  if(mode==="tpl") fillDays(m.days,named().map(e=>e.id));
+  if(mode==="copy" && prev){
+    const byWd={}; prev.days.forEach(day=>{ byWd[parseD(day.d).getDay()]=day; });
+    m.days.forEach(day=>{ const src=byWd[parseD(day.d).getDay()]; if(!src) return;
+      Object.entries(src.c).forEach(([id,en])=>{ const c=clone(en); delete c.ov; delete c.n; delete c.m; day.c[id]=c; }); });
+  }
+  if(prev){ named().forEach(e=>{ const s=monthStats(prev,e.id); if(s.rem) m.ot0[e.id]=Math.round(s.rem*100)/100; }); }
+  D.months.push(m); D.months.sort((a,b)=>a.k<b.k?-1:1);
+}
+function defaultMonth(){
+  const tk=todayKey().slice(0,7);
+  if(monthOf(tk)) return tk;
+  const ks=D.months.map(m=>m.k).sort(); return ks.filter(k=>k<=tk).pop()||ks[0]||tk;
+}
+function ensureMonthKey(){ if(!S.month) S.month=defaultMonth(); }
+function setMonth(k){
+  if(k<MINK){ toast(t("monthLocked"),true); return; }
+  S.month=k;
+  if(S.admin && !monthOf(k)){ newMonth(k,"tpl"); touch(); toast(t("newMonthMade")); }
+  renderMain();
+}
+function stepMonth(d){
+  const [y,mo]=S.month.split("-").map(Number), x=new Date(y,mo-1+d,1);
+  const k=`${x.getFullYear()}-${pad(x.getMonth()+1)}`;
+  if(x.getFullYear()>MAXY||k<MINK) return;
+  setMonth(k);
+}
+
+/* ---------- update packaging (link / file) ---------- */
+const b64u = u8 => { let s=""; u8.forEach(b=>s+=String.fromCharCode(b)); return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); };
+const unb64u = s => { s=s.replace(/-/g,"+").replace(/_/g,"/"); while(s.length%4) s+="="; const b=atob(s); return Uint8Array.from(b,c=>c.charCodeAt(0)); };
+async function packData(obj){
+  const bytes=new TextEncoder().encode(JSON.stringify(obj));
+  if("CompressionStream" in window){ try{ const buf=await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer(); return "z"+b64u(new Uint8Array(buf)); }catch(e){} }
+  return "r"+b64u(bytes);
+}
+async function unpackData(str){
+  const kind=str[0], raw=unb64u(str.slice(1));
+  if(kind==="z"){ const buf=await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer(); return JSON.parse(new TextDecoder().decode(buf)); }
+  return JSON.parse(new TextDecoder().decode(raw));
+}
+const validData = o => o && typeof o==="object" && Array.isArray(o.emps) && Array.isArray(o.months) && typeof o.v==="number";
+function changedDaysFor(oldD,newD,id){
+  if(!id) return [];
+  const out=[], oldMap={}, today=todayKey();
+  (oldD.months||[]).forEach(m=>m.days.forEach(d=>oldMap[d.d]=d.c[id]?JSON.stringify(d.c[id]):""));
+  (newD.months||[]).forEach(m=>m.days.forEach(d=>{ const n=d.c[id]?JSON.stringify(d.c[id]):""; if(d.d>=today && (oldMap[d.d]??"")!==n) out.push(d.d); }));
+  return out.slice(0,12);
+}
+function applyData(nd,{silent}={}){
+  const changes=changedDaysFor(D,nd,P.emp);
+  const keepLogo = nd._link ? D.settings.logo : null; delete nd._link;
+  D=nd; normalize(); if(keepLogo && !D.settings.logo) D.settings.logo=keepLogo;
+  LS.set("data",D);
+  if(P.emp && !emp(P.emp)) P.emp=null;
+  if(changes.length) P.changes={v:D.v,days:changes};
+  savePrefs(); S.month=null; ensureMonthKey(); applyBrand(); render();
+  if(!silent) toast(t("applied"));
+}
+async function handleIncoming(str){
+  try{ const nd=await unpackData(str); if(!validData(nd)) throw 0;
+    if(nd.v<=D.v){ toast(t("upToDate")); return; } nd._link=true; askApply(nd);
+  }catch(e){ toast(t("badFile"),true); }
+}
+function askApply(nd){
+  openSheet(`<h2>${t("applyTitle")}</h2><p class="muted">${t("applyBody")}</p>
+   <div class="card"><div class="muted"><small>${t("updated")}</small></div><b>${stamp(nd.v)}</b></div>
+   <div class="row"><button class="btn grow" data-a="close">${t("cancel")}</button><button class="btn primary grow" id="doApply">${t("applyBtn")}</button></div>`,
+   ()=>{ $("#doApply").onclick=()=>{ closeSheet(); applyData(nd); }; });
+}
+async function autoFetchUpdate(manual){
+  if(S.admin || !/^https?:$/.test(location.protocol)){ if(manual) toast(t("upToDate")); return; }
+  if(!navigator.onLine){ if(manual) toast(t("cloudOffline"),true); return; }
+  try{ const r=await fetch("schedule.json",{cache:"no-cache"}); if(!r.ok) throw 0;
+    const nd=await r.json(); if(!validData(nd)) throw 0; P.lastSync=Date.now(); savePrefs();
+    if(nd.v>D.v){ nd._link=true; applyData(nd,{silent:true}); toast(t("applied")); }
+    else { if(manual) toast(t("upToDate")); if(!S.admin&&S.tab==="more") renderMain(); } }
+  catch(e){ if(manual) toast(t("cloudErr"),true); }
+}
+async function adminCheckRemote(){
+  if(!/^https?:$/.test(location.protocol)||!navigator.onLine) return;
+  try{ const r=await fetch("schedule.json",{cache:"no-cache"}); if(!r.ok) return; const nd=await r.json();
+    if(validData(nd)&&nd.v>D.v&&confirm(t("remoteNewer"))){ nd._link=true; applyData(nd,{silent:true}); } }catch(e){}
+}
+/* ---------- cloud publish (GitHub Pages) ---------- */
+const ghOn=()=>!!(P.gh&&P.gh.repo&&P.gh.token);
+const ghApi=()=>(P.gh&&P.gh.api)||"https://api.github.com";
+const b64std=u8=>{ let x=""; for(let i=0;i<u8.length;i+=8192) x+=String.fromCharCode.apply(null,u8.subarray(i,i+8192)); return btoa(x); };
+function ghReq(method,body){
+  const g=P.gh, url=`${ghApi()}/repos/${g.repo}/contents/schedule.json`+(method==="GET"?`?ref=${encodeURIComponent(g.branch||"main")}&t=${Date.now()}`:"");
+  return fetch(url,{method,headers:Object.assign({Authorization:`Bearer ${g.token}`,Accept:"application/vnd.github+json"},body?{"Content-Type":"application/json"}:{}),body:body?JSON.stringify(body):undefined});
+}
+function setCloud(st){ S.cloud=st; updateCloudChip(); const c=$("#cStat"); if(c) c.textContent=cloudStatusLine(); }
+function cloudStatusLine(){ const m={ok:"cloudOk",pending:"cloudPending",err:"cloudErr",off:"cloudOffline"}; return (ghOn()?t(m[S.cloud||(P.pendingPush?"pending":"ok")]):t("cloudNone"))+(P.lastPush?` · ${new Intl.DateTimeFormat(L(),{hour:"numeric",minute:"2-digit"}).format(new Date(P.lastPush))}`:""); }
+function updateCloudChip(){ const c=$("#cloudChip"); if(!c) return; if(!ghOn()){ c.textContent=""; return; } const k=S.cloud||(P.pendingPush?"pending":"ok"); c.textContent=({ok:"☁ ✓",pending:"☁ …",err:"☁ !",off:"☁ ✕"})[k]; }
+let pushTimer=null;
+function schedulePush(){ if(!S.admin||!ghOn()) return; P.pendingPush=true; savePrefs(); setCloud("pending"); clearTimeout(pushTimer); pushTimer=setTimeout(()=>cloudPush(),4000); }
+async function cloudPush(manual){
+  if(!ghOn()){ if(manual) toast(t("cloudNone"),true); return false; }
+  if(!navigator.onLine){ setCloud("off"); if(manual) toast(t("cloudOffline"),true); return false; }
+  try{
+    flushSave(); const payload=clone(D); payload.settings.logo=null; const v0=D.v;
+    const content=b64std(new TextEncoder().encode(JSON.stringify(payload)));
+    for(let tries=0;tries<3;tries++){
+      let sha; const g=await ghReq("GET"); if(g.ok) sha=(await g.json()).sha; else if(g.status!==404) throw new Error("GET "+g.status);
+      const r=await ghReq("PUT",Object.assign({message:"Schedule update",content,branch:P.gh.branch||"main"},sha?{sha}:{}));
+      if(r.ok){ P.lastPush=Date.now(); P.lastSync=P.lastPush; if(D.v===v0) P.pendingPush=false; savePrefs(); setCloud(P.pendingPush?"pending":"ok"); if(manual) toast(t("cloudOk")); if(P.pendingPush) schedulePush(); return true; }
+      if(r.status!==409&&r.status!==422) throw new Error("PUT "+r.status);
+    }
+    throw new Error("conflict");
+  }catch(e){ setCloud(navigator.onLine?"err":"off"); if(manual) toast(t("cloudErr")+" "+(e.message||""),true); return false; }
+}
+function readGhInputs(){ const r=$("#ghRepo"); if(!r) return; P.gh={repo:r.value.trim().replace(/^https?:\/\/github\.com\//,"").replace(/\/+$/,""),branch:($("#ghBranch").value.trim()||"main"),token:$("#ghToken").value.trim(),api:P.gh.api}; savePrefs(); }
+async function cloudTest(){
+  readGhInputs(); if(!ghOn()){ toast(t("cloudNone"),true); return; }
+  try{ const r=await fetch(`${ghApi()}/repos/${P.gh.repo}`,{headers:{Authorization:`Bearer ${P.gh.token}`,Accept:"application/vnd.github+json"}});
+    if(!r.ok) throw new Error(r.status); toast(t("cloudConnected")); setCloud("ok"); await cloudPush(true);
+  }catch(e){ setCloud("err"); toast(t("cloudErr")+" "+(e.message||""),true); }
+}
+function cloudHelpSheet(){
+  openSheet(`<h2>☁ ${t("cloudHelp")}</h2><div style="white-space:pre-line;line-height:1.9">${esc(t("cloudSteps"))}</div><div class="sp"></div><button class="btn block" data-a="close">${t("close")}</button>`);
+}
+function installSheet(){
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  openSheet(`<h2>${t("installGuide")}</h2>
+   ${deferredInstall?`<button class="btn primary block" id="doInst">${ICONS.dl} ${t("installApp")}</button><div class="sp"></div>`:""}
+   <div class="card"><b>${ios?"iPhone / iPad":"Android"}</b><p style="margin:6px 0 0">${t(ios?"iosSteps":"androidSteps")}</p></div>
+   <div class="muted"><small>${t(ios?"androidSteps":"iosSteps")}</small></div><div class="sp"></div><button class="btn block" data-a="close">${t("close")}</button>`,
+   ()=>{ const b=$("#doInst"); if(b) b.onclick=()=>{ deferredInstall.prompt(); deferredInstall=null; closeSheet(); }; });
+}
+const isStandalone=()=>{ try{ return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true; }catch(e){ return false; } };
+
+/* ---------- notes ---------- */
+const activeNotes=()=>{ const tk=todayKey(); return (D.notes||[]).filter(n=>!n.exp||n.exp>=tk); };
+function notesFor(){ const all=activeNotes(); if(S.admin||P.branch==="ALL") return all; const e=emp(P.emp); return all.filter(n=>n.aud==="all"||n.aud===P.branch||(e&&n.aud===e.id)); }
+const sortNotes=l=>[...l].sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||b.ts-a.ts);
+const unseenCount=()=>notesFor().filter(n=>!(P.seen&&P.seen[n.id]>=n.ts)).length;
+function notesBtn(){ const n=notesFor().length,u=unseenCount(); return `<button class="hbtn nbtn" data-a="notes" aria-label="${t("notes")}">${ICONS.note}${n?`<i class="nb ${u?"new":""}">${n}</i>`:""}</button>`; }
+function audLabel(n){ if(n.aud==="all") return t("audAll"); if(n.aud==="J"||n.aud==="H") return branchName(n.aud); const e=emp(n.aud); return e?e.name:"—"; }
+function pinnedHTML(){ return sortNotes(notesFor().filter(n=>n.pin)).map(n=>`<div class="note pin" data-a="notes"><span class="pn">📌</span><div style="white-space:pre-wrap">${esc(n.text)}</div></div>`).join(""); }
+function openNotes(){
+  const list=sortNotes(notesFor()), seen=Object.assign({},P.seen||{});
+  const sd=ts=>new Intl.DateTimeFormat(L(),{day:"numeric",month:"short"}).format(new Date(ts));
+  const body=list.length?list.map(n=>{ const isNew=!(seen[n.id]>=n.ts);
+    return `<div class="note ${n.pin?"pin":""}"><div class="row" style="margin-bottom:6px;flex-wrap:wrap">${n.pin?`<span class="badge" style="background:var(--gold);color:#241914">📌 ${t("pinned")}</span>`:""}<span class="badge">${esc(audLabel(n))}</span>${isNew?`<span class="badge ok">NEW</span>`:""}<span class="grow"></span><small class="muted num">${sd(n.ts)}</small></div>
+      <div style="white-space:pre-wrap">${esc(n.text)}</div>${n.exp?`<div class="muted" style="margin-top:6px"><small>${t("until")}: <span class="num">${esc(n.exp)}</span></small></div>`:""}
+      ${S.admin?`<div class="row wrap" style="margin-top:10px"><button class="btn sm" data-a="notePin" data-id="${n.id}">${n.pin?t("unpin"):t("pinNote")}</button><button class="btn sm" data-a="noteEdit" data-id="${n.id}">${t("edit")}</button><button class="btn sm danger" data-a="noteDel" data-id="${n.id}">${t("del")}</button></div>`:""}</div>`; }).join(""):`<div class="empty">${t("noNotes")}</div>`;
+  openSheet(`<div class="row"><h2 style="margin:0" class="grow">${t("notes")}</h2>${S.admin?`<button class="btn sm primary" data-a="noteNew">+ ${t("newNote")}</button>`:""}</div><div class="sp"></div>${body}`);
+  list.forEach(n=>seen[n.id]=n.ts); P.seen=seen; savePrefs(); const b=$(".nbtn"); if(b) b.outerHTML=notesBtn();
+}
+function noteSheet(id){
+  const n=id?clone(D.notes.find(x=>x.id===id)):{id:"n"+Date.now().toString(36),text:"",aud:"all",pin:false,exp:""};
+  const auds=[["all",t("audAll")],["J",t("J")],["H",t("H")],...byBranch(named()).map(e=>[e.id,`${e.name} · ${branchName(e.b)}`])];
+  openSheet(`<h2>${id?t("editNote"):t("newNote")}</h2><label class="f">${t("noteText")}</label><textarea id="ntT" rows="5" maxlength="600" autofocus>${esc(n.text)}</textarea>
+   <label class="f">${t("aud")}</label><select id="ntA">${auds.map(([v,l])=>`<option value="${esc(v)}" ${n.aud===v?"selected":""}>${esc(l)}</option>`).join("")}</select>
+   <div class="switch"><span>📌 ${t("pinNote")}</span><button class="tog ${n.pin?"on":""}" id="ntP" aria-label="${t("pinNote")}"></button></div>
+   <label class="f">${t("until")}</label><input type="date" id="ntE" value="${esc(n.exp||"")}" style="direction:ltr">
+   <div class="sp"></div><div class="row"><button class="btn grow" data-a="close">${t("cancel")}</button><button class="btn primary grow" id="ntOk">${t("save")}</button></div>`,
+   ()=>{ $("#ntP").onclick=()=>{ n.pin=!n.pin; $("#ntP").classList.toggle("on",n.pin); };
+     $("#ntOk").onclick=()=>{ const text=$("#ntT").value.trim(); if(!text){ toast(t("nameReq"),true); return; }
+       n.text=text; n.aud=$("#ntA").value; n.exp=$("#ntE").value; n.ts=Date.now();
+       const i=D.notes.findIndex(x=>x.id===n.id); if(i>=0) D.notes[i]=n; else D.notes.push(n);
+       touch(); closeSheet(); render(); openNotes(); }; });
+}
+
+/* ---------- UI primitives ---------- */
+function toast(msg,err,act){
+  document.querySelectorAll(".toast").forEach(x=>x.remove());
+  const d=document.createElement("div"); d.className="toast"+(err?" err":""); d.textContent=msg;
+  if(act){ const b=document.createElement("button"); b.textContent=act.label; b.onclick=()=>{ d.remove(); act.fn(); }; d.appendChild(b); }
+  document.body.appendChild(d); setTimeout(()=>d.remove(),act?6000:2800);
+}
+function undoable(changes,msg){ toast(msg||t("saved"),false,{label:t("undo"),fn:()=>{ changes.forEach(([ds,id,prev])=>{ const day=dayOf(ds); if(!day) return; if(prev) day.c[id]=prev; else delete day.c[id]; }); touch(); renderMain(); toast(t("undone")); }}); }
+function openSheet(html,mount){
+  closeSheet();
+  const ov=document.createElement("div"); ov.className="ov"; ov.id="ov";
+  ov.innerHTML=`<div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${html}</div>`;
+  ov.addEventListener("mousedown",e=>{ if(e.target===ov) closeSheet(); });
+  ov.addEventListener("click",e=>{ if(e.target.closest("[data-a=close]")) closeSheet(); });
+  $("#layer").appendChild(ov); if(mount) mount(ov.querySelector(".sheet"));
+  const f=ov.querySelector("[autofocus]"); if(f) setTimeout(()=>f.focus(),50);
+}
+function closeSheet(){ const o=$("#ov"); if(o) o.remove(); }
+const ICONS={
+ note:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>',
+ home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>',
+ cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>',
+ team:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.5 3.2-5.5 6.5-5.5s5.9 2 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M17 14c2.6 0 4.2 1.6 4.6 4.5"/></svg>',
+ more:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',
+ send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>',
+ gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>',
+ lock:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 118 0v4"/></svg>',
+ users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6"/></svg>',
+ dl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>',
+ shop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l1-5h14l1 5M4 9v11h16V9M4 9c0 2 3 2 4 0 1 2 3 2 4 0 1 2 3 2 4 0 1 2 4 2 4 0"/></svg>'
+};
+
+/* ---------- header / brand ---------- */
+function applyBrand(){
+  if($("#spLogo")){ $("#spLogo").src=logoSrc(); $("#spName").textContent=D.settings.name; $("#spSub").textContent=D.settings.sub; }
+  document.title=D.settings.name+" Schedule";
+  document.documentElement.lang=P.lang; document.documentElement.dir=P.lang==="ar"?"rtl":"ltr";
+  if(P.theme==="auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme",P.theme);
+  const rt=document.documentElement, acc=(!S.admin && BR[P.branch]) ? P.branch : "J";
+  rt.setAttribute("data-skin",P.skin||"classic");
+  rt.style.setProperty("--bj",BR.J); rt.style.setProperty("--bj2",BR2.J); rt.style.setProperty("--bh",BR.H); rt.style.setProperty("--bh2",BR2.H);
+  if((P.skin||"classic")==="classic"){ rt.style.setProperty("--brand",BR[acc]); rt.style.setProperty("--brand2",BR2[acc]); } else { rt.style.removeProperty("--brand"); rt.style.removeProperty("--brand2"); }
+}
+function tickClock(){
+  const n=new Date(), tc=$("#clkT"), dc=$("#clkD"); if(!tc) return;
+  tc.textContent=new Intl.DateTimeFormat(L(),{hour:"numeric",minute:"2-digit",second:"2-digit",hour12:D.settings.tf!=="24"}).format(n);
+  dc.textContent=new Intl.DateTimeFormat(L(),{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(n);
+}
+setInterval(tickClock,1000);
+setInterval(()=>{ if(!S.admin && !$("#ov") && S.tab==="home" && P.emp) renderMain(); },60000);
+
+/* ---------- render ---------- */
+const needBranch = () => !S.admin && (!P.branch || P.access!==D.settings.pw[P.branch]);
+const needPick = () => !S.admin && P.branch!=="ALL" && (!P.emp || !emp(P.emp) || emp(P.emp).b!==P.branch || emp(P.emp).active===false);
+function render(){
+  ensureMonthKey(); applyBrand();
+  const nb=needBranch(), np=!nb&&needPick(), gate=nb||np;
+  $("#app").innerHTML=`
+  <header>
+    <img class="logo" src="${esc(logoSrc())}" alt="">
+    <div class="ttl"><b>${esc(D.settings.name)}</b><small>${esc(D.settings.sub)}</small></div>
+    <div class="clock"><div class="t num" id="clkT"></div><div class="d" id="clkD"></div></div>
+    ${gate?"":notesBtn()}
+    <button class="hbtn" data-a="lang" aria-label="Language">${P.lang==="ar"?"EN":"ع"}</button>
+  </header>
+  <div class="saved" id="savedTag">✓ ${t("saved")}</div>
+  ${S.admin?`<div class="adminbar"><span>${ICONS.lock.replace('width="18" height="18"','width="14" height="14"')} ${t("adminMode")}</span><span class="cchip" id="cloudChip"></span><button class="btn sm" style="min-height:26px;padding:2px 12px;background:#241914;color:#fff;border-color:#241914" data-a="exitAdmin">${t("exitAdmin")}</button></div>`:""}
+  <main id="main"></main>
+  ${gate?"":`<nav class="tabbar" id="tabs"></nav>`}`;
+  tickClock(); updateCloudChip();
+  if(nb){ renderBranchGate(); return; }
+  if(np){ renderPick(); return; }
+  renderTabs(); renderMain();
+}
+function renderTabs(){
+  const tabs = S.admin
+    ? [["grid",t("grid"),ICONS.cal],["staff",t("staff"),ICONS.users],["publish",t("publish"),ICONS.send],["settings",t("settings"),ICONS.gear]]
+    : P.branch==="ALL" ? [["home",t("roster"),ICONS.home],["team",t("team"),ICONS.team],["more",t("more"),ICONS.more]]
+    : [["home",t("home"),ICONS.home],["month",t("myschedule"),ICONS.cal],...(D.settings.team?[["team",t("team"),ICONS.team]]:[]),["more",t("more"),ICONS.more]];
+  if(!tabs.some(x=>x[0]===S.tab)) S.tab=tabs[0][0];
+  $("#tabs").innerHTML=tabs.map(([k,l,i])=>`<button data-a="tab" data-k="${k}" class="${S.tab===k?"on":""}" aria-label="${esc(l)}">${i}<span>${esc(l)}</span></button>`).join("");
+}
+function renderMain(){
+  const main=$("#main"); if(!main) return;
+  const sc=main.scrollTop;
+  const flush=(S.admin&&S.tab==="grid")||(!S.admin&&S.tab==="team");
+  main.className=flush?"flush":"";
+  const v={home:vHome,month:vMonth,team:vTeam,more:vMore,grid:vGrid,staff:vStaff,publish:vPublish,settings:vSettings}[S.tab];
+  main.innerHTML=v(); main.scrollTop=sc;
+  if(flush) scrollGridToday();
+}
+function scrollGridToday(){
+  const gw=$(".gridwrap"); if(!gw||gw.dataset.done===S.month+S.tab) return; gw.dataset.done=S.month+S.tab;
+  const r=gw.querySelector("tr.today"); if(r) gw.scrollTop=Math.max(0,r.offsetTop-140);
+}
+
+/* ---------- password gates ---------- */
+function guardPw(v,keys,ok,err){
+  if(Date.now()<S.lockUntil){ err(t("lockout")); return; }
+  const h=hashPw(v), hit=keys.find(k=>h===D.settings.pw[k]);
+  if(hit){ S.fails=0; ok(hit); }
+  else { S.fails++; if(S.fails>=5){ S.lockUntil=Date.now()+30000; S.fails=0; err(t("lockout")); } else err(t("wrongPw")); }
+}
+function pwPrompt(title,key,ok){
+  openSheet(`<h2>${title}</h2><label class="f">${t("enterPw")}</label>
+    <input type="password" id="pwIn" autocomplete="off" autocapitalize="off" autofocus>
+    <div id="pwErr" style="color:var(--offink);min-height:24px;text-align:center;font-weight:700;margin-top:6px"></div>
+    <div class="row"><button class="btn grow" data-a="close">${t("cancel")}</button><button class="btn primary grow" id="pwOk">${t("ok")}</button></div>`,
+  ()=>{ const go=()=>guardPw($("#pwIn").value,key==="a"?["a"]:[key,"a"],hit=>{closeSheet(); if(hit==="a"&&key!=="a") enterAdmin(); else ok();},m=>{$("#pwErr").textContent=m;$("#pwIn").value="";$("#pwIn").focus();});
+    $("#pwOk").onclick=go; $("#pwIn").addEventListener("keydown",e=>{if(e.key==="Enter")go();}); });
+}
+function renderBranchGate(){
+  $("#main").innerHTML=`
+   <div class="center" style="padding:10px 0 18px"><h2 style="font-size:22px;margin:0">${t("branchTitle")}</h2><div class="muted">${t("branchSub")}</div></div>
+   ${["J","H"].map(b=>`<button class="bcard ${b}" data-a="pickBranch" data-b="${b}"><span>${ICONS.shop.replace("<svg",'<svg style="width:34px;height:34px;margin:0"')}</span><span><b>${branchName(b)}</b><span>${activeIn(b).length} ${t("team")}</span></span>${ICONS.lock}</button>`).join("")}
+   <button class="bcard ALL" data-a="pickBranch" data-b="ALL"><span>${ICONS.team.replace("<svg",'<svg style="width:34px;height:34px;margin:0"')}</span><span><b>${t("ALL")}</b><span>${t("allSub")}</span></span>${ICONS.lock}</button>
+   <div class="row" style="margin-top:16px;justify-content:center;gap:10px;flex-wrap:wrap"><button class="btn sm" data-a="admin">${ICONS.lock} ${t("admin")}</button>${isStandalone()?"":`<button class="btn sm gold" data-a="installHelp">${ICONS.dl} ${t("installApp")}</button>`}</div>`;
+}
+function renderPick(){
+  const list=activeIn(P.branch);
+  $("#main").innerHTML=`
+   <div class="center" style="padding:6px 0 14px"><span class="badge ${P.branch}">${branchName(P.branch)}</span><h2 style="font-size:22px;margin:8px 0 0">${t("pickTitle")}</h2><div class="muted">${t("pickSub")}</div></div>
+   ${list.length?list.map(e=>`<button class="pick" data-a="pickEmp" data-id="${e.id}"><span class="av" style="background:${ecol(e)}">${esc(e.name[0])}</span><span class="grow"><b>${esc(e.name)}</b></span></button>`).join(""):`<div class="empty">${t("noStaff")}</div>`}
+   <div class="row" style="margin-top:14px;justify-content:space-between"><button class="btn sm" data-a="switchBranch">‹ ${t("branchTitle")}</button><button class="btn sm" data-a="admin">${ICONS.lock} ${t("admin")}</button></div>`;
+}
+
+/* ---------- period picker (year -> month) ---------- */
+function periodBar(right=""){
+  return `<div class="mbar"><button class="ic flip" data-a="pmv" data-d="-1" aria-label="${t("prev")}">‹</button><button class="pbtn" data-a="period">${monthLabel(S.month)} ▾</button><button class="ic flip" data-a="pmv" data-d="1" aria-label="${t("next")}">›</button><span class="grow"></span>${right}</div>`;
+}
+function openPeriod(){
+  let step="year", yr=+S.month.slice(0,4);
+  const mlab=i=>new Intl.DateTimeFormat(L(),{month:"long"}).format(new Date(2023,i,1));
+  const draw=()=>{
+    const box=$("#perBox"); const nowK=todayKey().slice(0,7);
+    if(step==="year"){
+      const ys=[]; for(let y=minYear();y<=MAXY;y++) ys.push(y);
+      box.innerHTML=`<h2>${t("pickYear")}</h2><div class="pgrid y">${ys.map(y=>`<button class="ybtn num ${y===yr?"on":""}" data-y="${y}">${y}</button>`).join("")}</div>`;
+    } else {
+      box.innerHTML=`<div class="row"><button class="ic flip" data-back="1" aria-label="${t("back")}">›</button><h2 style="margin:0" class="num">${yr}</h2></div><div class="muted" style="margin:4px 0 0">${t("pickMonth")}</div>
+       <div class="pgrid m">${Array.from({length:12},(_,i)=>{ const k=`${yr}-${pad(i+1)}`; return `<button class="mbtn ${monthOf(k)?"has":""} ${k===S.month?"on":""} ${k===nowK?"now":""}" data-k="${k}" ${k<MINK?"disabled":""}>${mlab(i)}</button>`; }).join("")}</div>`;
+    }
+  };
+  openSheet(`<div id="perBox"></div>`,()=>{
+    draw();
+    $("#perBox").onclick=e=>{ const b=e.target.closest("button"); if(!b) return;
+      if(b.dataset.y){ yr=+b.dataset.y; step="month"; draw(); }
+      else if(b.dataset.back){ step="year"; draw(); }
+      else if(b.dataset.k){ closeSheet(); setMonth(b.dataset.k); } };
+  });
+}
+
+/* ---------- employee views ---------- */
+function statusOf(id){
+  const now=new Date(), tk=dKey(now), nowMs=now.getTime(), wins=[];
+  [addDays(tk,-1),tk,addDays(tk,1)].forEach(ds=>{ segsOf(entryOf(ds,id)).forEach(g=>{ const [y,m,d]=ds.split("-").map(Number); const st=new Date(y,m-1,d,0,toMin(g[0])).getTime(); wins.push([st,st+dur(g[0],g[1])*60000,ds]); }); });
+  const cur=wins.find(w=>nowMs>=w[0]&&nowMs<w[1]);
+  if(cur) return {live:true,msg:`${t("onShift")} · ${t("endsIn")} ${fmtDur(Math.ceil((cur[1]-nowMs)/60000))}`};
+  const nxt=wins.filter(w=>w[0]>nowMs&&w[2]===tk).sort((a,b)=>a[0]-b[0])[0];
+  if(nxt) return {msg:`${t("startsIn")} ${fmtDur(Math.ceil((nxt[0]-nowMs)/60000))}`};
+  const e=entryOf(tk,id); if(e&&e.t==="w") return {msg:t("finished")};
+  return {msg:""};
+}
+function entryLines(e){ return segsOf(e).map(g=>`<div>${rng(g[0],g[1])}<span>${g[2]?branchName(g[2])+" · ":""}${fmtDur(dur(g[0],g[1]))}</span></div>`).join(""); }
+function heroCard(label,ds,id,live){
+  const e=emp(id), en=entryOf(ds,id), day=dayOf(ds);
+  let cls="",big="",extra="",style="";
+  if(!day||!en){ cls="none"; big=`<span style="font-size:20px">${t("noSched")}</span>`; }
+  else if(en.t==="off"){ cls="off"; big=t("dayOff"); }
+  else if(en.t==="abs"){ cls="none"; big=t("absent"); }
+  else { const g=en.g||[]; style=`--hc:${BR[e.b]};--hc2:${BR2[e.b]}`;
+    big=rng(g[0][0],g[g.length-1][1]);
+    const ot=otOf(e,en);
+    extra=(g.length>1||g.some(x=>x[2])?`<div class="seglist">${entryLines(en)}</div>`:`<div style="opacity:.85"><small>${fmtDur(entryMin(en))}${g[0][2]?" · "+branchName(g[0][2]):""}</small></div>`)
+      +(en.h?`<span class="st">${t("halfOff")}</span>`:"")+(ot?`<span class="st">${t("ot")} <span class="num">${fmtNum(ot)}</span></span>`:""); }
+  if(live&&live.msg) extra+=`<div><span class="st">${live.live?"● ":""}${esc(live.msg)}</span></div>`;
+  if(day&&day.n) extra+=`<div><span class="st">${esc(day.n)}</span></div>`;
+  return `<div class="card hero ${cls}" style="${style}"><div class="lbl">${label} · ${fmtDate(ds,{weekday:"long",day:"numeric",month:"short"})}</div><div class="big">${big}</div>${extra}</div>`;
+}
+function statsHTML(s){
+  return `<div class="stats">
+   <div class="stat"><b>${s.w}</b><span>${t("workDays")}</span></div><div class="stat"><b>${s.off}</b><span>${t("offDays")}</span></div><div class="stat"><b class="num">${Math.round(s.min/6)/10}</b><span>${t("hours")}</span></div>
+   <div class="stat"><b class="num">${fmtNum(s.ot)}</b><span>${t("ot")}</span></div><div class="stat"><b class="num">${s.paid}</b><span>${t("paid")}</span></div><div class="stat"><b class="num">${fmtNum(s.rem)}</b><span>${t("remaining")}</span></div></div>`;
+}
+function weekStart(tk){ return addDays(tk,-((parseD(tk).getDay()+1)%7)); }
+function vRoster(){
+  const tk=todayKey(), day=S.rd?addDays(tk,1):tk;
+  const body=["J","H"].map(b=>{ const list=activeIn(b);
+    return `<div class="bh ${b}"><span>${branchName(b)}</span><small>${list.length}</small></div><div class="card list" style="padding:4px 14px">${list.length?list.map(e=>{
+      const en=entryOf(day,e.id), live=!S.rd&&statusOf(e.id).live; let r=`<span class="muted">–</span>`;
+      if(en&&en.t==="off") r=`<span class="badge off">${t("dayOff")}</span>`; else if(en&&en.t==="abs") r=`<span class="badge abs">${t("absent")}</span>`;
+      else if(en) r=segsOf(en).map(g=>rng(g[0],g[1])).join("<br>")+(en.h?` <span class="badge half">${t("half")}</span>`:"");
+      return `<div class="it"><span class="av" style="background:${ecol(e)}">${esc(e.name[0])}</span><div class="grow"><b>${esc(e.name)}</b>${live?` <span class="badge ok">● ${t("onShift")}</span>`:""}</div><div style="text-align:end;font-weight:800">${r}</div></div>`; }).join(""):`<div class="empty">${t("noStaff")}</div>`}</div>`; }).join("");
+  return pinnedHTML()+`<div class="row" style="margin-bottom:10px"><span class="badge" style="background:var(--dark);color:#fff">${t("viewOnly")}</span><div class="grow"></div></div>
+   <div class="seg"><button data-a="rd" data-v="0" class="${S.rd?"":"on"}">${t("today")}</button><button data-a="rd" data-v="1" class="${S.rd?"on":""}">${t("tomorrow")}</button></div>
+   <div class="muted center" style="margin:8px 0 0"><b>${fmtDate(day,{weekday:"long",day:"numeric",month:"long"})}</b></div>${body}${updateLine()}`;
+}
+function vHome(){
+  if(P.branch==="ALL") return vRoster();
+  const e=emp(P.emp), tk=todayKey(), m=monthOf(tk.slice(0,7))||monthOf(S.month), st=statusOf(e.id);
+  let html=`<div class="row" style="margin-bottom:10px"><span class="av" style="background:${ecol(e)}">${esc(e.name[0])}</span><div class="grow"><div class="muted"><small>${t("hello")}</small></div><b style="font-size:18px">${esc(e.name)}</b> <span class="badge ${e.b}">${branchName(e.b)}</span></div></div>`;
+  if(P.changes&&P.changes.days&&P.changes.days.length)
+    html+=`<div class="banner"><b>${t("changes")}</b>${P.changes.days.map(d=>`<span class="badge" style="margin:2px">${fmtDate(d,{weekday:"short",day:"numeric",month:"short"})}</span>`).join("")}<div class="sp"></div><button class="btn sm" data-a="dismissChanges">${t("dismiss")}</button></div>`;
+  html+=pinnedHTML()+heroCard(t("today"),tk,e.id,st)+heroCard(t("tomorrow"),addDays(tk,1),e.id);
+  const days=[]; for(let i=2;i<=9;i++) days.push(addDays(tk,i));
+  html+=`<h3>${t("next7")}</h3><div class="strip">${days.map(ds=>{ const en=entryOf(ds,e.id); let s="–",c="";
+    if(en){ if(en.t==="off"){s=t("off");c="off";} else if(en.t==="abs"){s=t("absent");} else { const g=en.g||[]; s=g.length?`<span class="num">${fmtT(g[0][0],true)}</span><br><span class="num">${fmtT(g[g.length-1][1],true)}</span>`:"–"; } }
+    return `<div class="sday ${c}"><div class="w">${wd(ds)}</div><div class="n num">${parseD(ds).getDate()}</div><div class="s">${s}</div></div>`;}).join("")}</div>`;
+  { const ws=weekStart(tk); let w=0,off=0,min=0; for(let i=0;i<7;i++){ const en=entryOf(addDays(ws,i),e.id); if(!en) continue; if(en.t==="w"){w++;min+=entryMin(en);} else if(en.t==="off") off++; }
+    html+=`<div class="card"><h3>${t("thisWeek")}</h3><div class="stats"><div class="stat"><b>${w}</b><span>${t("workDays")}</span></div><div class="stat"><b>${off}</b><span>${t("offDays")}</span></div><div class="stat"><b class="num">${Math.round(min/6)/10}</b><span>${t("hours")}</span></div></div></div>`; }
+  if(m) html+=`<div class="card"><h3>${t("thisMonth")} · ${monthLabel(m.k)}</h3>${statsHTML(monthStats(m,e.id))}</div>`;
+  return html+updateLine();
+}
+function updateLine(){ return `<div class="center muted" style="margin-top:6px"><small>${t("lastUpdate")}: <b>${stamp(D.v)}</b><br>✓ ${t("offlineOk")}</small></div>`; }
+function vMonth(){
+  const e=emp(P.emp), m=monthOf(S.month), bar=periodBar().replace('class="mbar"','class="mbar" style="margin:-14px -14px 12px"');
+  if(!m) return `${bar}<div class="empty">${t("notPub")}</div>`;
+  const tk=todayKey(), s=monthStats(m,e.id);
+  const rows=m.days.map(day=>{
+    const en=day.c[e.id], isT=day.d===tk, wdn=parseD(day.d).getDay(); let cls="none",tm="–",sub="";
+    if(en){ if(en.t==="off"){cls="off";tm=t("dayOff");} else if(en.t==="abs"){cls="abs";tm=t("absent");}
+      else { cls="work"; const g=en.g||[]; tm=g.map(x=>rng(x[0],x[1])).join("<br>");
+        sub=[fmtDur(entryMin(en)),...g.map(x=>x[2]).filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).map(branchName)].join(" · "); } }
+    const ot=otOf(e,en);
+    const badges=(en&&en.h?`<span class="badge half">${t("half")}</span>`:"")+(ot?`<span class="badge ${ot>0?"ok":"off"}">${t("ot")} <span class="num">${fmtNum(ot)}</span></span>`:"")+(day.n?`<span class="badge">${esc(day.n)}</span>`:"");
+    return `<div class="day ${cls} ${isT?"today":""} ${wdn===5?"fri":""}"><div class="dn"><b class="num">${parseD(day.d).getDate()}</b><small>${wd(day.d)}</small></div><div class="info"><div class="tm">${tm}</div>${sub?`<div class="sub">${sub}</div>`:""}</div><div style="display:grid;gap:4px;justify-items:end">${badges}</div></div>`;
+  }).join("");
+  return `${bar}<div class="card">${statsHTML(s)}</div>${rows}${updateLine()}`;
+}
+function vTeam(){ return `${periodBar()}${gridHTML(false)}`; }
+function vMore(){
+  const e=emp(P.emp);
+  const who=P.branch==="ALL"?`<div class="card"><div class="row"><span class="av" style="background:var(--dark)">★</span><div class="grow"><b>${t("ALL")}</b><div class="muted"><small>${t("viewOnly")}</small></div></div><button class="btn sm" data-a="switchBranch">${t("switchBranch")}</button></div></div>`:"";
+  return who+(P.branch==="ALL"?"":`<div class="card"><div class="row"><span class="av" style="background:${ecol(e)}">${esc(e.name[0])}</span><div class="grow"><b>${esc(e.name)}</b><div><span class="badge ${e.b}">${branchName(e.b)}</span></div></div><button class="btn sm" data-a="switchBranch">${t("switchBranch")}</button></div></div>`)+`
+  <div class="card">
+    <div class="switch"><span>${t("langLbl")}</span><button class="btn sm" data-a="lang">${t("lang")}</button></div>
+    <div class="switch"><span>${t("theme")}</span>${themeSeg()}</div>
+    <div class="switch"><span>${navigator.onLine?"●":"○"} ${t("lastSync")}: <small class="num">${P.lastSync?stamp(P.lastSync):"—"}</small></span><button class="btn sm" data-a="syncNow">${t("syncNow")}</button></div>
+    <div class="switch"><span>${t("importUpd")}</span><button class="btn sm" data-a="importFile">${t("apply")}</button></div>
+    <div class="switch"><span>${t("installGuide")}</span><button class="btn sm gold" data-a="installHelp">${t("installApp")}</button></div>
+  </div>
+  <div class="card"><button class="btn block" data-a="admin">${ICONS.lock} ${t("admin")}</button></div>${updateLine()}<div class="center muted"><small>${t("ver")} 3.0</small></div>`;
+}
+const SKINS=[["classic","skinClassic","#c4271c"],["navy","skinNavy","#14254d"],["forest","skinForest","#1f7a4d"],["plum","skinPlum","#6d3aa8"],["graphite","skinGraphite","#2a2a2e"]];
+const themeSeg=()=>`<div style="flex:1;min-width:0;max-width:230px"><div class="skins">${SKINS.map(([k,l,c])=>`<button class="skin ${P.skin===k?"on":""}" data-a="skin" data-v="${k}" style="background:${c}" aria-label="${t(l)}" title="${t(l)}"></button>`).join("")}</div><div class="muted" style="text-align:end;margin:4px 0"><small>${t(SKINS.find(x=>x[0]===P.skin)[1])}</small></div>${P.skin==="classic"?`<div class="seg">${["auto","light","dark"].map(v=>`<button data-a="theme" data-v="${v}" class="${P.theme===v?"on":""}">${t(v)}</button>`).join("")}</div>`:""}</div>`;
+
+/* ---------- grid ---------- */
+function gridHTML(edit){
+  const m=monthOf(S.month); if(!m) return `<div class="empty">${t("notPub")}</div>`;
+  const list=edit?byBranch(named()):byBranch(activeIn(P.branch==="ALL"?null:P.branch)); const tk=todayKey();
+  if(!list.length) return `<div class="empty">${t("noStaff")}</div>`;
+  const groups=[]; list.forEach(e=>{ const g=groups[groups.length-1]; if(g&&g.b===e.b) g.n++; else groups.push({b:e.b,n:1}); });
+  const head=`<thead><tr class="band"><th class="dcol"></th>${groups.map(g=>`<th colspan="${g.n}" style="background:${BR2[g.b]}">${branchName(g.b)}</th>`).join("")}</tr>
+   <tr class="hd"><th class="dcol">${t("date")}</th>${list.map(e=>`<th style="background:${BR[e.b]}" ${edit?`data-a="empHead" data-id="${e.id}"`:""}>${esc(e.name)}<small>${e.active===false?"✕":""}</small></th>`).join("")}</tr></thead>`;
+  const body=m.days.map(day=>{ const wdn=parseD(day.d).getDay();
+    return `<tr class="${day.d===tk?"today":""} ${wdn===5?"fri":""}"><th class="dcol" ${edit?`data-a="dayNote" data-d="${day.d}"`:""}><b class="num">${parseD(day.d).getDate()}</b><small>${wd(day.d)}</small>${day.n?`<i class="nt">${esc(day.n)}</i>`:""}</th>${list.map(e=>cellHTML(day,e,edit)).join("")}</tr>`; }).join("");
+  const sums=list.map(e=>monthStats(m,e.id)), bal=(i)=>edit?`data-a="balance" data-id="${list[i].id}"`:"";
+  const foot=`<tfoot>
+   <tr class="t1"><th class="dcol">${t("remTotal")}</th>${sums.map((s,i)=>`<td ${bal(i)}>${fmtNum(s.rem)}</td>`).join("")}</tr>
+   <tr class="t2"><th class="dcol">${t("paidTotal")}</th>${sums.map((s,i)=>`<td ${bal(i)}>${s.paid}</td>`).join("")}</tr>
+   <tr class="t3"><th class="dcol">${t("otTotal")}<br>${t("offTotal")}</th>${sums.map(s=>`<td>${fmtNum(s.ot)}<br><small>${s.off}${s.abs?` +${s.abs}✕`:""}</small></td>`).join("")}</tr></tfoot>`;
+  return `<div class="gridwrap"><table class="grid ${edit?"edit":""}">${head}<tbody>${body}</tbody>${foot}</table></div>`;
+}
+function cellHTML(day,e,edit){
+  const en=day.c[e.id], at=edit?`data-a="cell" data-d="${day.d}" data-id="${e.id}"`:"";
+  if(!en) return `<td class="c" ${at}></td>`;
+  if(en.t==="off") return `<td class="c off" ${at}>OFF</td>`;
+  if(en.t==="abs") return `<td class="c abs" ${at}>${t("absent")}</td>`;
+  const g=en.g||[], ot=otOf(e,en);
+  const lines=g.map(x=>`<span class="tt num">${x[2]?`<span class="bt">${x[2]}</span>`:""}${fmtT(x[0],true)}<br>${fmtT(x[1],true)}</span>`).join('<span style="display:block;height:3px"></span>');
+  return `<td class="c ${en.h?"half":""}" ${at}>${lines}${en.h?`<span class="hf">½</span> `:""}${ot?`<span class="ot ${ot>0?"p":"n"} num">${fmtNum(ot)}</span>`:""}</td>`;
+}
+function vGrid(){
+  if(!monthOf(S.month)){ newMonth(S.month,"tpl"); touch(); }
+  const right=`<button class="ic" data-a="regen" title="${t("regen")}" aria-label="${t("regen")}">↻</button><button class="ic" data-a="exportSheet" aria-label="${t("exportTitle")}">${ICONS.dl.replace("<svg",'<svg width="20" height="20"')}</button>`;
+  return `${periodBar(right)}${gridHTML(true)}`;
+}
+
+/* ---------- cell editor ---------- */
+let ED=null;
+function openCell(ds,id){
+  const cur=entryOf(ds,id);
+  ED={ds,id,t:cur?cur.t:"w",g:cur&&cur.g?cur.g.map(x=>({s:x[0],e:x[1],b:x[2]||""})):[],h:!!(cur&&cur.h),ov:cur&&cur.ov!==undefined?cur.ov:null,n:cur&&cur.n||"",scope:"day",skip:true};
+  if(!ED.g.length){ const e=emp(id), tp=e.tpl; ED.g=[{s:tp.s,e:addMin(tp.s,Math.round((+tp.h||9)*60)),b:""}]; if(!cur) ED.t="w"; }
+  openSheet(`<div id="edBox"></div>`,()=>drawEditor());
+}
+function quickTimes(id){
+  const m=monthOf(S.month), cnt={};
+  m.days.forEach(d=>{const e=d.c[id]; if(e&&e.t==="w"&&e.g&&e.g.length===1&&!e.g[0][2]){ const k=e.g[0][0]+"|"+e.g[0][1]; cnt[k]=(cnt[k]||0)+1; }});
+  return Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,5).map(x=>x[0].split("|"));
+}
+function drawEditor(){
+  const e=emp(ED.id), q=quickTimes(ED.id), box=$("#edBox"); if(!box) return;
+  box.innerHTML=`
+  <div class="row"><span class="av" style="background:${ecol(e)}">${esc(e.name[0])}</span><div class="grow"><h2 style="margin:0">${esc(e.name)}</h2><div class="muted"><small>${fmtDate(ED.ds,{weekday:"long",day:"numeric",month:"long"})}</small></div></div></div>
+  <div class="sp"></div>
+  <div class="seg" id="edType"><button data-t="w" class="${ED.t==="w"?"on":""}">${t("working")}</button><button data-t="off" class="${ED.t==="off"?"on":""}">${t("off")}</button><button data-t="abs" class="${ED.t==="abs"?"on":""}">${t("absent")}</button></div>
+  ${ED.t==="w"?`
+    ${q.length?`<label class="f">${t("quick")}</label><div class="chips" style="padding-bottom:0">${q.map(x=>`<button class="chip" data-q="${x[0]}|${x[1]}">${rng(x[0],x[1])}</button>`).join("")}</div>`:""}
+    <label class="f">${t("from")} / ${t("to")}</label>
+    ${ED.g.map((g,i)=>`<div class="segrow"><div><input type="time" data-f="s" data-i="${i}" value="${g.s}"></div><div><input type="time" data-f="e" data-i="${i}" value="${g.e}"></div><div style="display:flex;gap:6px"><select data-f="b" data-i="${i}" aria-label="${t("branch")}"><option value="">${t("branch")}</option><option value="J" ${g.b==="J"?"selected":""}>${t("J")}</option><option value="H" ${g.b==="H"?"selected":""}>${t("H")}</option></select>${ED.g.length>1?`<button class="btn sm danger" data-rm="${i}" aria-label="${t("removeSeg")}">✕</button>`:""}</div></div>`).join("")}
+    ${ED.g.length<3?`<button class="btn sm" data-a2="addSeg">+ ${t("addSeg")}</button>`:""}
+    <div class="switch"><span>${t("halfOff")}</span><button class="tog ${ED.h?"on":""}" data-a2="half" aria-label="${t("halfOff")}"></button></div>
+    <div class="calc" id="edCalc"></div>
+    <div class="muted" style="margin-top:6px"><small>${t("otRule").replace("{h}",(e.tpl.h||9))}</small></div>
+    <label class="f">${t("ovLbl")}</label><input type="number" step="0.25" id="edOv" style="direction:ltr" value="${ED.ov===null||ED.ov===undefined?"":ED.ov}" placeholder="auto">`:""}
+  <label class="f">${t("note")}</label><input type="text" id="edNote" value="${esc(ED.n)}" maxlength="60">
+  <label class="f">${t("scopeLbl")}</label>
+  <div class="seg" id="edScope"><button data-sc="day" class="${ED.scope==="day"?"on":""}">${t("scDay")}</button><button data-sc="rest" class="${ED.scope==="rest"?"on":""}">${t("scRest")}</button><button data-sc="wd" class="${ED.scope==="wd"?"on":""}">${t("scWd")}</button></div>
+  ${ED.scope==="rest"?`<div class="switch"><span>${t("skipOff")}</span><button class="tog ${ED.skip?"on":""}" data-a2="skipOff" aria-label="${t("skipOff")}"></button></div>`:""}
+  <div class="sp"></div>
+  <div class="row"><button class="btn grow primary" data-a2="saveCell">${t("save")}</button><button class="btn" data-a2="copyCell">${t("copy")}</button>${CLIP?`<button class="btn" data-a2="pasteCell">${t("paste")}</button>`:""}</div>
+  <div class="row" style="margin-top:8px"><button class="btn danger grow" data-a2="clearCell">${t("clear")}</button><button class="btn grow" data-a="close">${t("cancel")}</button></div>`;
+  updCalc();
+  box.oninput=()=>{ readEd(); updCalc(); };
+  box.onclick=ev=>{
+    const b=ev.target.closest("button"); if(!b) return;
+    if(b.parentElement.id==="edType"){ readEd(); ED.t=b.dataset.t; drawEditor(); return; }
+    if(b.parentElement.id==="edScope"){ readEd(); ED.scope=b.dataset.sc; drawEditor(); return; }
+    if(b.dataset.q){ readEd(); const [s,e2]=b.dataset.q.split("|"); ED.g=[{s,e:e2,b:""}]; drawEditor(); return; }
+    if(b.dataset.rm){ readEd(); ED.g.splice(+b.dataset.rm,1); drawEditor(); return; }
+    const a=b.dataset.a2; if(!a) return; readEd();
+    if(a==="addSeg"){ ED.g.push({s:"",e:"",b:""}); drawEditor(); }
+    else if(a==="half"){ ED.h=!ED.h; drawEditor(); }
+    else if(a==="skipOff"){ ED.skip=!ED.skip; drawEditor(); }
+    else if(a==="saveCell") commitCell();
+    else if(a==="clearCell"){ const dd=dayOf(ED.ds), prev=dd.c[ED.id]?clone(dd.c[ED.id]):null; delete dd.c[ED.id]; touch(); closeSheet(); renderMain(); undoable([[ED.ds,ED.id,prev]]); }
+    else if(a==="copyCell"){ CLIP=buildEntry(); delete CLIP.m; toast(t("copied")); drawEditor(); }
+    else if(a==="pasteCell"&&CLIP){ const c=clone(CLIP); ED.t=c.t; ED.g=(c.g||[]).map(x=>({s:x[0]||"",e:x[1]||"",b:x[2]||""})); if(!ED.g.length) ED.g=[{s:"",e:"",b:""}]; ED.h=!!c.h; ED.ov=c.ov===undefined?null:c.ov; ED.n=c.n||""; drawEditor(); toast(t("pasted")); }
+  };
+}
+function readEd(){
+  const box=$("#edBox"); if(!box||!ED) return;
+  box.querySelectorAll("[data-f]").forEach(el=>{ const g=ED.g[+el.dataset.i]; if(g) g[el.dataset.f]=el.value; });
+  const o=$("#edOv"); if(o) ED.ov=o.value===""?null:parseFloat(o.value);
+  const n=$("#edNote"); if(n) ED.n=n.value.trim();
+}
+function updCalc(){
+  const c=$("#edCalc"); if(!c) return;
+  const en=buildEntry(); if(en.t!=="w"||!en.g.length){ c.textContent="—"; return; }
+  const ot=otOf(emp(ED.id),en);
+  c.innerHTML=`${t("calcHours")}: <b class="num">${fmtDur(entryMin(en))}</b> &nbsp;·&nbsp; ${t("calcOt")}: <b class="num" style="color:${ot<0?"var(--offink)":ot>0?"var(--ok)":"inherit"}">${fmtNum(ot)}</b>`;
+}
+function buildEntry(){
+  if(ED.t==="off") return {t:"off",...(ED.n?{n:ED.n}:{})};
+  if(ED.t==="abs") return {t:"abs",...(ED.n?{n:ED.n}:{})};
+  const g=ED.g.filter(x=>x.s&&x.e).map(x=>x.b?[x.s,x.e,x.b]:[x.s,x.e]);
+  const e={t:"w",g}; if(ED.h) e.h=1; if(ED.ov!==null&&ED.ov!==undefined&&!isNaN(ED.ov)) e.ov=ED.ov; if(ED.n) e.n=ED.n; return e;
+}
+function commitCell(){
+  const en=buildEntry();
+  if(en.t==="w" && (!en.g.length || ED.g.some(x=>(x.s&&!x.e)||(!x.s&&x.e)))){ toast(t("needTimes"),true); return; }
+  en.m=1;
+  const e=emp(ED.id), m=monthOf(ED.ds.slice(0,7)), offD=(e.tpl.off===null||e.tpl.off===""||e.tpl.off===undefined)?-1:+e.tpl.off, wd0=parseD(ED.ds).getDay();
+  const targets=ED.scope==="day"?[ED.ds]:m.days.map(d=>d.d).filter(d=>d>=ED.ds&&(d===ED.ds||(ED.scope==="wd"?parseD(d).getDay()===wd0:!(ED.skip&&parseD(d).getDay()===offD))));
+  const changes=[];
+  targets.forEach((d,i)=>{ const day=dayOf(d), prev=day.c[ED.id]?clone(day.c[ED.id]):null; changes.push([d,ED.id,prev]);
+    const c=clone(en); if(i>0){ delete c.ov; delete c.n; } day.c[ED.id]=c; });
+  touch(); closeSheet(); renderMain(); undoable(changes,targets.length>1?`${targets.length} ${t("daysUpdated")}`:null);
+}
+
+/* ---------- admin: day note / balance / regen ---------- */
+function dayNoteSheet(ds){
+  const day=dayOf(ds);
+  openSheet(`<h2>${fmtDate(ds,{weekday:"long",day:"numeric",month:"long"})}</h2><label class="f">${t("dayNote")}</label><input type="text" id="dnIn" maxlength="40" placeholder="${t("dayNoteHint")}" value="${esc(day.n||"")}" autofocus>
+   <div class="sp"></div><div class="row"><button class="btn grow" data-a="close">${t("cancel")}</button><button class="btn primary grow" id="dnOk">${t("save")}</button></div>`,
+   ()=>{ $("#dnOk").onclick=()=>{ day.n=$("#dnIn").value.trim(); touch(); closeSheet(); renderMain(); }; });
+}
+function balanceSheet(id){
+  const m=monthOf(S.month), e=emp(id), s=monthStats(m,id);
+  openSheet(`<h2>${esc(e.name)} · ${monthLabel(m.k)}</h2><label class="f">${t("openBal")}</label><input type="number" step="0.25" id="bOpen" value="${(m.ot0&&m.ot0[id])||0}" style="direction:ltr">
+   <label class="f">${t("paidOT")}</label><input type="number" step="0.25" id="bPaid" value="${(m.paid&&m.paid[id])||0}" style="direction:ltr">
+   <div class="card" style="margin-top:12px"><div class="stats"><div class="stat"><b class="num">${fmtNum(s.ot)}</b><span>${t("otTotal")}</span></div><div class="stat"><b class="num">${s.off}</b><span>${t("offTotal")}</span></div><div class="stat"><b class="num">${fmtNum(s.rem)}</b><span>${t("remTotal")}</span></div></div></div>
+   <div class="row"><button class="btn grow" data-a="close">${t("cancel")}</button><button class="btn primary grow" id="bOk">${t("save")}</button></div>`,
+   ()=>{ $("#bOk").onclick=()=>{ m.ot0=m.ot0||{}; m.paid=m.paid||{}; m.ot0[id]=parseFloat($("#bOpen").value)||0; m.paid[id]=parseFloat($("#bPaid").value)||0; touch(); closeSheet(); renderMain(); }; });
+}
+
+/* ---------- admin: staff ---------- */
+function weekdayNames(){ return Array.from({length:7},(_,i)=>new Intl.DateTimeFormat(L(),{weekday:"long"}).format(new Date(2023,0,1+i))); }
+function vStaff(){
+  const wn=weekdayNames();
+  const grp=b=>{ const list=D.emps.map((e,i)=>({e,i})).filter(x=>x.e.b===b);
+    return `<div class="bh ${b}"><span>${branchName(b)}</span><button class="btn sm" style="min-height:30px;background:#ffffff33;border:0;color:#fff" data-a="editEmp" data-id="" data-b="${b}">+ ${t("addEmp")}</button></div><div class="card list" style="padding:4px 14px">${list.map(({e,i})=>
+      e.name?`<div class="it"><span class="av" style="background:${ecol(e)}">${esc(e.name[0])}</span><div class="grow"><b>${esc(e.name)}</b>${e.active===false?" ✕":""}<div class="muted"><small>${t("weeklyOff")}: ${e.tpl.off===null||e.tpl.off===""?t("noneOff"):wn[e.tpl.off]+(e.tpl.mode==="half"?" ("+t("halfOffDay")+")":"")} · <span class="num">${fmtT(e.tpl.s)}</span> · ${e.tpl.h}${t("h")}</small></div></div>
+        <button class="ic" data-a="mv" data-i="${i}" data-dir="-1" aria-label="${t("moveUp")}">▲</button><button class="ic" data-a="mv" data-i="${i}" data-dir="1" aria-label="${t("moveDown")}">▼</button><button class="btn sm" data-a="editEmp" data-id="${e.id}">${t("edit")}</button></div>`
+      :`<button class="slot" style="width:100%;background:none;border:0;border-bottom:1px dashed var(--line);text-align:start" data-a="editEmp" data-id="${e.id}"><span class="av" style="background:var(--abs);color:var(--muted)">+</span><span><b>${t("slot")}</b><br><small>${t("slotHint")}</small></span></button>`).join("")}</div>`; };
+  return grp("J")+grp("H");
+}
+function empSheet(id,branch){
+  const base={off:null,mode:"off",s:branch==="H"?"12:00":"20:00",h:9,hs:"",sp:0,a:2,gap:1};
+  const e=id?clone(emp(id)):{id:"x"+Date.now().toString(36),name:"",b:branch||"J",active:true,tpl:base,_new:true};
+  e.tpl=Object.assign({},base,e.tpl);
+  const wn=weekdayNames(), wasSlot=id&&!emp(id).name, tp=e.tpl;
+  openSheet(`<h2>${id&&!wasSlot?t("edit"):t("addEmp")}</h2>
+   <label class="f">${t("empName")}</label><input type="text" id="emName" value="${esc(e.name)}" maxlength="30" autofocus>
+   <label class="f">${t("empBranch")}</label><div class="seg" id="emB"><button data-v="J" class="${e.b==="J"?"on":""}">${t("J")}</button><button data-v="H" class="${e.b==="H"?"on":""}">${t("H")}</button></div>
+   <div class="card" style="margin-top:14px"><h3>${t("weeklyOff")} / ${t("defStart")}</h3>
+     <div class="row"><div class="grow"><label class="f" style="margin-top:0">${t("defStart")}</label><input type="time" id="emS" value="${tp.s}"></div><div class="grow"><label class="f" style="margin-top:0">${t("shiftH")}</label><input type="number" id="emH" min="1" max="16" step="0.5" value="${tp.h}" style="direction:ltr"></div></div>
+     <label class="f">${t("weeklyOff")}</label><select id="emOff"><option value="">${t("noneOff")}</option>${wn.map((n,i)=>`<option value="${i}" ${tp.off!==null&&tp.off!==""&&+tp.off===i?"selected":""}>${n}</option>`).join("")}</select>
+     <div id="emModeBox"><label class="f">${t("offMode")}</label><div class="seg" id="emM"><button data-v="off" class="${tp.mode!=="half"?"on":""}">${t("fullOff")}</button><button data-v="half" class="${tp.mode==="half"?"on":""}">${t("halfOffDay")}</button></div></div>
+     <div id="emHalfBox"><label class="f">${t("halfStart")}</label><input type="time" id="emHs" value="${tp.hs||tp.s}">
+       <div class="switch"><span>${t("splitHalf")}</span><button class="tog ${tp.sp?"on":""}" id="emSp" aria-label="${t("splitHalf")}"></button></div>
+       <div id="emSpBox" class="row"><div class="grow"><label class="f" style="margin-top:0">${t("part1")}</label><input type="number" id="emA" min="0.5" step="0.5" value="${tp.a}" style="direction:ltr"></div><div class="grow"><label class="f" style="margin-top:0">${t("gapH")}</label><input type="number" id="emG" min="0.5" step="0.5" value="${tp.gap}" style="direction:ltr"></div></div>
+       <div class="calc" id="emPrev"></div></div>
+     <div class="muted" style="margin-top:8px"><small>${t("tplHint")}</small></div></div>
+   <div class="switch"><span>${t("active")}</span><button class="tog ${e.active!==false?"on":""}" id="emA2" aria-label="${t("active")}"></button></div>
+   <div class="sp"></div><div class="row"><button class="btn primary grow" id="emOk">${t("save")}</button>${id&&!wasSlot?`<button class="btn danger" id="emDel">${t("del")}</button>`:""}<button class="btn" data-a="close">${t("cancel")}</button></div>`,
+   ()=>{
+     const readTpl=()=>({off:$("#emOff").value===""?null:+$("#emOff").value,mode:e.tpl.mode,s:$("#emS").value||e.tpl.s,h:Math.max(1,Math.min(16,parseFloat($("#emH").value)||9)),hs:$("#emHs").value,sp:e.tpl.sp?1:0,a:parseFloat($("#emA").value)||2,gap:parseFloat($("#emG").value)||1});
+     const sync=()=>{ const off=$("#emOff").value!==""; $("#emModeBox").style.display=off?"":"none"; $("#emHalfBox").style.display=off&&e.tpl.mode==="half"?"":"none"; $("#emSpBox").style.display=e.tpl.sp?"":"none";
+       const en=halfEntry(readTpl()); $("#emPrev").innerHTML=`${t("halfPrev")}: `+en.g.map(g=>rng(g[0],g[1])).join(" + "); };
+     $("#emB").onclick=ev=>{const b=ev.target.closest("button"); if(!b) return; e.b=b.dataset.v; [...$("#emB").children].forEach(x=>x.classList.toggle("on",x===b)); };
+     $("#emM").onclick=ev=>{const b=ev.target.closest("button"); if(!b) return; e.tpl.mode=b.dataset.v; [...$("#emM").children].forEach(x=>x.classList.toggle("on",x===b)); sync(); };
+     $("#emSp").onclick=()=>{ e.tpl.sp=e.tpl.sp?0:1; $("#emSp").classList.toggle("on",!!e.tpl.sp); sync(); };
+     $("#emA2").onclick=()=>{ e.active=!(e.active!==false); $("#emA2").classList.toggle("on",e.active); };
+     ["emOff","emS","emH","emHs","emA","emG"].forEach(i=>$("#"+i).addEventListener("input",sync)); sync();
+     $("#emOk").onclick=()=>{
+       const name=$("#emName").value.trim(); if(!name){ toast(t("nameReq"),true); return; }
+       e.name=name; e.tpl=readTpl();
+       const {_new,...clean}=e;
+       if(_new) D.emps.push(clean); else Object.assign(emp(id),clean);
+       snapNow(); const n=applyTpl([clean.id],todayKey()); touch(); closeSheet(); renderMain(); if(n) toast(t("tplApplied")); };
+     if(id&&!wasSlot) $("#emDel").onclick=()=>{ if(confirm(t("confirmDelEmp"))){ D.emps=D.emps.filter(x=>x.id!==id); D.months.forEach(m=>m.days.forEach(d=>delete d.c[id])); touch(); closeSheet(); renderMain(); } };
+   });
+}
+
+/* ---------- export: print / excel ---------- */
+function cellPlain(e,en){
+  if(!en) return {txt:"",cls:"",hrs:null,ot:0};
+  if(en.t==="off") return {txt:"OFF",cls:"off",hrs:0,ot:0};
+  if(en.t==="abs") return {txt:t("absent"),cls:"abs",hrs:0,ot:0};
+  const g=en.g||[]; const txt=g.map(x=>`${x[2]?x[2]+" ":""}${fmtT(x[0])} – ${fmtT(x[1])}`).join(" / ")+(en.h?" ½":"");
+  return {txt,cls:"",hrs:Math.round(entryMin(en)/6)/10,ot:otOf(e,en)};
+}
+function exportList(){ return byBranch(named().filter(e=>e.active!==false)); }
+function printHTML(k){
+  if(!S.admin) return "";
+  const m=monthOf(k); if(!m) return "";
+  return ["J","H"].map(b=>{ const list=exportList().filter(e=>e.b===b); if(!list.length) return "";
+    const rows=m.days.map(day=>{ const fr=parseD(day.d).getDay()===5;
+      return `<tr class="${fr?"fr":""}"><td class="num">${parseD(day.d).getDate()}</td><td>${wd(day.d)}${day.n?` <b>(${esc(day.n)})</b>`:""}</td>${list.map(e=>{ const c=cellPlain(e,day.c[e.id]); return `<td class="${c.cls}">${esc(c.txt)}</td><td class="num">${c.ot?fmtNum(c.ot):""}</td>`; }).join("")}</tr>`; }).join("");
+    const sums=list.map(e=>monthStats(m,e.id));
+    return `<div class="pg"><h1>${esc(D.settings.name)} — ${branchName(b)} — ${monthLabel(k)}</h1><table><thead><tr><th>${t("date")}</th><th>${t("xDay")}</th>${list.map(e=>`<th colspan="2" style="background:${BR[b]};color:#fff">${esc(e.name)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody>
+     <tfoot><tr><th colspan="2">${t("otTotal")}</th>${sums.map(s=>`<td colspan="2">${fmtNum(s.ot)}</td>`).join("")}</tr><tr><th colspan="2">${t("xOff")}</th>${sums.map(s=>`<td colspan="2">${s.off}</td>`).join("")}</tr><tr><th colspan="2">${t("paidTotal")} / ${t("remTotal")}</th>${sums.map(s=>`<td colspan="2">${s.paid} / ${fmtNum(s.rem)}</td>`).join("")}</tr></tfoot></table></div>`; }).join("");
+}
+function doPrint(scope){
+  if(!S.admin) return;
+  const ks = scope==="year" ? D.months.filter(m=>m.k.slice(0,4)===S.month.slice(0,4)).map(m=>m.k) : [S.month];
+  const pa=$("#printArea"); pa.dir=document.documentElement.dir; pa.innerHTML=ks.map(printHTML).join("");
+  closeSheet(); setTimeout(()=>{ window.print(); },150);
+}
+/* minimal xlsx writer (store-only zip) */
+const CRC=(()=>{ const t=new Uint32Array(256); for(let n=0;n<256;n++){ let c=n; for(let k=0;k<8;k++) c=c&1?0xedb88320^(c>>>1):c>>>1; t[n]=c>>>0; } return t; })();
+const crc32=u8=>{ let c=0xffffffff; for(let i=0;i<u8.length;i++) c=CRC[(c^u8[i])&255]^(c>>>8); return (c^0xffffffff)>>>0; };
+function makeZip(files){
+  const enc=new TextEncoder(), parts=[], central=[]; let off=0;
+  files.forEach(([name,text])=>{ const nb=enc.encode(name), data=enc.encode(text), crc=crc32(data);
+    const lh=new DataView(new ArrayBuffer(30)); lh.setUint32(0,0x04034b50,true); lh.setUint16(4,20,true); lh.setUint16(6,0x0800,true); lh.setUint16(8,0,true); lh.setUint16(10,0,true); lh.setUint16(12,0x21,true); lh.setUint32(14,crc,true); lh.setUint32(18,data.length,true); lh.setUint32(22,data.length,true); lh.setUint16(26,nb.length,true); lh.setUint16(28,0,true);
+    parts.push(new Uint8Array(lh.buffer),nb,data);
+    const ch=new DataView(new ArrayBuffer(46)); ch.setUint32(0,0x02014b50,true); ch.setUint16(4,20,true); ch.setUint16(6,20,true); ch.setUint16(8,0x0800,true); ch.setUint16(10,0,true); ch.setUint16(12,0,true); ch.setUint16(14,0x21,true); ch.setUint32(16,crc,true); ch.setUint32(20,data.length,true); ch.setUint32(24,data.length,true); ch.setUint16(28,nb.length,true); ch.setUint32(42,off,true);
+    central.push(new Uint8Array(ch.buffer),nb); off+=30+nb.length+data.length; });
+  const csize=central.reduce((a,x)=>a+x.length,0), eo=new DataView(new ArrayBuffer(22));
+  eo.setUint32(0,0x06054b50,true); eo.setUint16(8,files.length,true); eo.setUint16(10,files.length,true); eo.setUint32(12,csize,true); eo.setUint32(16,off,true);
+  return new Blob([...parts,...central,new Uint8Array(eo.buffer)],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+}
+const X=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const colL=n=>{ let s=""; n++; while(n>0){ const r=(n-1)%26; s=String.fromCharCode(65+r)+s; n=Math.floor((n-1)/26); } return s; };
+function sheetXML(k){
+  const m=monthOf(k), list=exportList(), rows=[], merges=[];
+  const C=(c,r,v,s,num)=>`<c r="${colL(c)}${r}" s="${s}"${num?"":` t="inlineStr"`}>${num?`<v>${v}</v>`:`<is><t>${X(v)}</t></is>`}</c>`;
+  rows.push(`<row r="1">${C(0,1,`${D.settings.name} — ${monthLabel(k)}`,6)}</row>`);
+  let r2=C(0,2,t("xDate"),9)+C(1,2,t("xDay"),9), r3=C(0,3,"",9)+C(1,3,"",9);
+  list.forEach((e,i)=>{ const c0=2+i*3, st=e.b==="H"?2:1; r2+=C(c0,2,`${e.name} · ${branchName(e.b)}`,st)+C(c0+1,2,"",st)+C(c0+2,2,"",st); merges.push(`${colL(c0)}2:${colL(c0+2)}2`);
+    r3+=C(c0,3,t("xShift"),st)+C(c0+1,3,t("xHours"),st)+C(c0+2,3,t("xOt"),st); });
+  rows.push(`<row r="2">${r2}</row>`,`<row r="3">${r3}</row>`);
+  let r=4;
+  m.days.forEach(day=>{ let x=C(0,r,fmtDate(day.d,{day:"numeric",month:"short"}),4)+C(1,r,wd(day.d,"long")+(day.n?` (${day.n})`:""),4);
+    list.forEach((e,i)=>{ const c0=2+i*3, c=cellPlain(e,day.c[e.id]), st=c.cls==="off"?3:c.cls==="abs"?8:4;
+      x+=C(c0,r,c.txt,st)+(c.hrs===null||c.cls?C(c0+1,r,"",st):C(c0+1,r,c.hrs,4,1))+(c.ot?C(c0+2,r,c.ot,4,1):C(c0+2,r,"",st)); });
+    rows.push(`<row r="${r}">${x}</row>`); r++; });
+  const sums=list.map(e=>monthStats(m,e.id));
+  [[t("otTotal"),s=>s.ot],[t("xOff"),s=>s.off],[t("xPaid"),s=>s.paid],[t("xRem"),s=>Math.round(s.rem*100)/100]].forEach(([lab,f])=>{
+    let x=C(0,r,lab,5)+C(1,r,"",5); list.forEach((e,i)=>{ const c0=2+i*3; x+=C(c0,r,"",5)+C(c0+1,r,"",5)+C(c0+2,r,f(sums[i]),5,1); merges.push(); });
+    rows.push(`<row r="${r}">${x}</row>`); r++; });
+  const cols=`<cols><col min="1" max="1" width="11" customWidth="1"/><col min="2" max="2" width="13" customWidth="1"/>${list.map((_,i)=>`<col min="${3+i*3}" max="${3+i*3}" width="22" customWidth="1"/><col min="${4+i*3}" max="${5+i*3}" width="8" customWidth="1"/>`).join("")}</cols>`;
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0" showGridLines="0"${P.lang==="ar"?' rightToLeft="1"':""}><pane ySplit="3" xSplit="2" topLeftCell="C4" activePane="bottomRight" state="frozen"/></sheetView></sheetViews>${cols}<sheetData>${rows.join("")}</sheetData>${merges.length?`<mergeCells count="${merges.length}">${merges.map(x=>`<mergeCell ref="${x}"/>`).join("")}</mergeCells>`:""}<pageSetup orientation="landscape"/></worksheet>`;
+}
+function exportXlsx(scope){
+  if(!S.admin) return;
+  const ks = scope==="year" ? D.months.filter(m=>m.k.slice(0,4)===S.month.slice(0,4)).map(m=>m.k) : [S.month];
+  const fill=c=>`<fill><patternFill patternType="solid"><fgColor rgb="FF${c}"/><bgColor indexed="64"/></patternFill></fill>`;
+  const xf=(font,fillId,border,al="center")=>`<xf numFmtId="0" fontId="${font}" fillId="${fillId}" borderId="${border}" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="${al}" vertical="center" wrapText="1"/></xf>`;
+  const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="3"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="12"/><name val="Calibri"/></font></fonts><fills count="8"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>${fill(BR.J.slice(1).toUpperCase())}${fill(BR.H.slice(1).toUpperCase())}${fill("FDE6E2")}${fill("F5ECDC")}${fill("FFF0C7")}${fill("E6E1DA")}</fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FFBBBBBB"/></left><right style="thin"><color rgb="FFBBBBBB"/></right><top style="thin"><color rgb="FFBBBBBB"/></top><bottom style="thin"><color rgb="FFBBBBBB"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="10"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>${xf(1,2,1)}${xf(1,3,1)}${xf(0,4,1)}${xf(0,0,1)}${xf(2,5,1)}${xf(2,0,0,"left")}${xf(0,6,1)}${xf(0,7,1)}${xf(2,5,1)}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+  const names=ks.map(k=>new Intl.DateTimeFormat("en-GB",{month:"short",year:"numeric"}).format(parseD(k+"-01")));
+  const files=[
+   ["[Content_Types].xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${ks.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")}</Types>`],
+   ["_rels/.rels",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+   ["xl/workbook.xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${ks.map((_,i)=>`<sheet name="${X(names[i])}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join("")}</sheets></workbook>`],
+   ["xl/_rels/workbook.xml.rels",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${ks.map((_,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join("")}<Relationship Id="rId${ks.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+   ["xl/styles.xml",styles],
+   ...ks.map((k,i)=>[`xl/worksheets/sheet${i+1}.xml`,sheetXML(k)])];
+  const blob=makeZip(files), name=`WAZZUPDOG-${scope==="year"?S.month.slice(0,4):S.month}.xlsx`;
+  const f=new File([blob],name,{type:blob.type});
+  closeSheet();
+  if(navigator.canShare&&navigator.canShare({files:[f]})) navigator.share({files:[f],title:name}).catch(()=>saveBlob(blob,name)); else saveBlob(blob,name);
+}
+function saveBlob(blob,name){ const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},800); }
+function exportSheet(){
+  if(!S.admin) return;
+  let scope="month";
+  openSheet(`<h2>${t("exportTitle")}</h2><label class="f">${t("exScope")}</label>
+   <div class="seg" id="exS"><button data-v="month" class="on">${t("exMonth")} · ${monthLabel(S.month)}</button><button data-v="year">${t("exYear")} · <span class="num">${S.month.slice(0,4)}</span></button></div>
+   <div class="sp"></div><button class="btn primary block" id="exX">${ICONS.dl} ${t("exExcel")}</button><div class="sp"></div><button class="btn gold block" id="exP">${t("exPrint")}</button>
+   <p class="muted"><small>${t("exPdfHint")}</small></p>`,
+   ()=>{ $("#exS").onclick=e=>{ const b=e.target.closest("button"); if(!b) return; scope=b.dataset.v; [...$("#exS").children].forEach(x=>x.classList.toggle("on",x===b)); };
+     $("#exX").onclick=()=>exportXlsx(scope); $("#exP").onclick=()=>doPrint(scope); });
+}
+
+/* ---------- admin: publish & settings ---------- */
+function vPublish(){
+  const hosted=/^https?:$/.test(location.protocol);
+  return `<div class="card"><h2>${t("pubTitle")}</h2><p class="muted" style="margin-top:0">${t("pubSub")}</p>
+   <div class="stat" style="margin-bottom:12px"><span>${t("updated")}</span><b style="font-size:16px">${stamp(D.v)}</b></div>
+   ${hosted?`<button class="btn primary block" data-a="waLink">${ICONS.send} ${t("whatsapp")}</button><div class="sp"></div><button class="btn block" data-a="copyLink">${t("copyLink")}</button>`:`<div class="warn">${t("linkNeedsHost")}</div>`}
+   <div class="sp"></div><button class="btn gold block" data-a="shareFile">${t("shareFile")}</button><div class="sp"></div><button class="btn block" data-a="dlFile">${t("dlFile")}</button>
+   <p class="muted"><small>${t("fileHint")}<br>${t("logoNote")}</small></p></div>
+   <div class="card"><h2>${t("exportTitle")}</h2><button class="btn block" data-a="exportSheet">${ICONS.dl} ${t("exExcel")} / ${t("exPrint")}</button></div>`;
+}
+async function buildLink(){ const d=clone(D); d.settings.logo=null; return location.href.split("#")[0].replace(/\?.*$/,"")+"#d="+await packData(d); }
+const fileOf=()=>new File([JSON.stringify(D)],"schedule.json",{type:"application/json"});
+function vSettings(){
+  const snaps=LS.get("snaps",[]);
+  return `<div class="card"><h2>${t("general")}</h2>
+    <label class="f">${t("appName")}</label><input type="text" id="sName" value="${esc(D.settings.name)}" maxlength="30" style="direction:ltr">
+    <label class="f">${t("appSub")}</label><input type="text" id="sSub" value="${esc(D.settings.sub)}" maxlength="50" style="direction:ltr">
+    <label class="f">${t("logo")}</label><div class="row"><img src="${esc(logoSrc())}" style="width:54px;height:54px;object-fit:contain;background:#fff;border-radius:12px;border:1px solid var(--line)" alt=""><button class="btn sm" data-a="logo">${t("changeLogo")}</button>${D.settings.logo?`<button class="btn sm" data-a="logoReset">${t("resetLogo")}</button>`:""}</div>
+    <label class="f">${t("timeFmt")}</label><div class="seg"><button data-a="tf" data-v="12" class="${D.settings.tf==="12"?"on":""}">${t("tf12")}</button><button data-a="tf" data-v="24" class="${D.settings.tf==="24"?"on":""}">${t("tf24")}</button></div>
+    <div class="switch"><span>${t("teamView")}</span><button class="tog ${D.settings.team?"on":""}" data-a="teamTog" aria-label="${t("teamView")}"></button></div>
+    <div class="switch"><span>${t("langLbl")}</span><button class="btn sm" data-a="lang">${t("lang")}</button></div>
+    <div class="switch"><span>${t("theme")}</span>${themeSeg()}</div></div>
+  <div class="card"><h2>${t("branchColors")}</h2>${["J","H"].map(b=>`<div><b>${branchName(b)}</b><div class="swr">${["#c4271c","#0b8a91","#1e3a8a","#6d28d9","#15803d","#b45309","#be185d","#374151","#0369a1","#a16207"].map(c=>`<button data-a="bcolor" data-b="${b}" data-c="${c}" style="background:${c}" class="${D.settings.colors[b]===c?"on":""}" aria-label="${c}"></button>`).join("")}</div></div>`).join("")}</div>
+  <div class="card"><h2>☁ ${t("cloudTitle")}</h2><p class="muted" style="margin-top:0">${t("cloudSub")}</p>
+    <label class="f">${t("ghRepo")}</label><input type="text" id="ghRepo" value="${esc(P.gh.repo)}" placeholder="username/wazzupdog" style="direction:ltr" autocapitalize="off">
+    <div class="row"><div class="grow"><label class="f">${t("ghBranch")}</label><input type="text" id="ghBranch" value="${esc(P.gh.branch||"main")}" style="direction:ltr" autocapitalize="off"></div></div>
+    <label class="f">${t("ghToken")}</label><input type="password" id="ghToken" value="${esc(P.gh.token)}" style="direction:ltr" autocomplete="off">
+    <div class="row wrap" style="margin-top:12px"><button class="btn sm primary" data-a="cloudSave">${t("cloudSaveTest")}</button><button class="btn sm" data-a="cloudPushNow">${t("pushNow")}</button><button class="btn sm" data-a="cloudHelp">${t("cloudHelp")}</button></div>
+    <div class="muted" style="margin-top:8px"><small id="cStat">${cloudStatusLine()}</small></div></div>
+  <div class="card"><h2>${t("security")}</h2>
+    ${[["a","pwAdmin"],["J","pwJ"],["H","pwH"],["ALL","pwAll"]].map(([k,l])=>`<div class="switch"><span>${t(l)}</span><button class="btn sm" data-a="chPw" data-k="${k}">${t("changePw")}</button></div>`).join("")}
+    <p class="muted"><small>${t("pwNote")}</small></p></div>
+  <div class="card"><h2>${t("backup")}</h2>
+    <div class="row wrap"><button class="btn sm" data-a="exportBackup">${t("exportBackup")}</button><button class="btn sm" data-a="importBackup">${t("importBackup")}</button></div>
+    <h3 style="margin-top:14px">${t("autoBackups")}</h3>
+    ${snaps.length?`<div class="list">${snaps.map((s,i)=>`<div class="it"><span class="grow">${stamp(s.t)}</span><button class="btn sm" data-a="restore" data-i="${i}">${t("restore")}</button></div>`).join("")}</div>`:`<div class="muted">${t("noBackups")}</div>`}</div>
+  <div class="card"><button class="btn danger block" data-a="reset">${t("reset")}</button></div>
+  ${monthOf(S.month)?`<div class="card"><button class="btn danger block" data-a="delMonth">${t("delMonth")}: ${monthLabel(S.month)}</button></div>`:""}`;
+}
+function readSettingsInputs(){
+  const n=$("#sName"), s=$("#sSub"); if(!n) return;
+  const nn=n.value.trim()||"WAZZUPDOG", ss=s.value.trim();
+  if(nn!==D.settings.name||ss!==D.settings.sub){ D.settings.name=nn; D.settings.sub=ss; touch(); const b=$("header .ttl"); if(b) b.innerHTML=`<b>${esc(nn)}</b><small>${esc(ss)}</small>`; document.title=nn+" Schedule"; }
+}
+function shrinkImage(file){ return new Promise((res,rej)=>{ const fr=new FileReader(); fr.onload=()=>{ const im=new Image(); im.onload=()=>{ const s=Math.min(1,256/Math.max(im.width,im.height)); const c=document.createElement("canvas"); c.width=Math.round(im.width*s); c.height=Math.round(im.height*s); c.getContext("2d").drawImage(im,0,0,c.width,c.height); res(c.toDataURL("image/png")); }; im.onerror=rej; im.src=fr.result; }; fr.onerror=rej; fr.readAsDataURL(file); }); }
+function pickFile(accept,cb){ const i=document.createElement("input"); i.type="file"; i.accept=accept; i.onchange=()=>{ if(i.files[0]) cb(i.files[0]); }; i.click(); }
+function changePw(key){
+  const lab={a:"pwAdmin",J:"pwJ",H:"pwH",ALL:"pwAll"}[key];
+  openSheet(`<h2>${t(lab)}</h2><label class="f">${t("newPw")}</label><input type="password" id="n1" autocomplete="off" autofocus><label class="f">${t("pw2")}</label><input type="password" id="n2" autocomplete="off">
+   <div id="ne" style="color:var(--offink);font-weight:700;min-height:24px;text-align:center"></div><div class="row"><button class="btn grow" data-a="close">${t("cancel")}</button><button class="btn primary grow" id="nOk">${t("ok")}</button></div>`,
+   ()=>{ $("#nOk").onclick=()=>{ const a=$("#n1").value.trim(); if(a.length<4){ $("#ne").textContent=t("pwShort"); return; } if(a!==$("#n2").value.trim()){ $("#ne").textContent=t("pwMismatch"); return; }
+     D.settings.pw[key]=hashPw(a); touch(); closeSheet(); toast(t("pwChanged")); }; });
+}
+function enterAdmin(){ S.admin=true; S.tab="grid"; S.month=null; ensureMonthKey(); try{sessionStorage.setItem("wzd3.adm","1");}catch(e){} render(); adminCheckRemote(); }
+
+/* ---------- events ---------- */
+document.addEventListener("click",async ev=>{
+  const el=ev.target.closest("[data-a]"); if(!el) return;
+  const a=el.dataset.a;
+  const ADMIN_ONLY=["exportSheet","waLink","copyLink","shareFile","dlFile","exportBackup","importBackup","restore","reset","delMonth","regen","cell","dayNote","balance","empHead","editEmp","mv","chPw","logo","logoReset","tf","teamTog","bcolor","cloudSave","cloudPushNow","cloudHelp","noteNew","noteEdit","noteDel","notePin"];
+  if(ADMIN_ONLY.includes(a) && !S.admin) return;
+  switch(a){
+    case "tab": readSettingsInputs(); readGhInputs(); S.tab=el.dataset.k; render(); break;
+    case "period": openPeriod(); break;
+    case "pmv": stepMonth(+el.dataset.d); break;
+    case "lang": readSettingsInputs(); P.lang=P.lang==="ar"?"en":"ar"; savePrefs(); render(); break;
+    case "theme": P.theme=el.dataset.v; savePrefs(); applyBrand(); renderMain(); break;
+    case "pickBranch": { const b=el.dataset.b; pwPrompt(`${t("branchPw")} · ${branchName(b)}`,b,()=>{ P.branch=b; P.access=D.settings.pw[b]; if(P.emp&&emp(P.emp)&&emp(P.emp).b!==b) P.emp=null; savePrefs(); S.tab="home"; render(); }); break; }
+    case "pickEmp": P.emp=el.dataset.id; savePrefs(); S.tab="home"; render(); break;
+    case "switchBranch": P.branch=null; P.access=null; P.emp=null; P.changes=null; savePrefs(); render(); break;
+    case "rd": S.rd=+el.dataset.v; renderMain(); break;
+    case "skin": P.skin=el.dataset.v; savePrefs(); applyBrand(); renderMain(); break;
+    case "bcolor": D.settings.colors[el.dataset.b]=el.dataset.c; applyColors(); touch(); applyBrand(); renderMain(); break;
+    case "notes": openNotes(); break;
+    case "noteNew": noteSheet(null); break;
+    case "noteEdit": noteSheet(el.dataset.id); break;
+    case "notePin": { const n=D.notes.find(x=>x.id===el.dataset.id); n.pin=!n.pin; n.ts=Date.now(); touch(); render(); openNotes(); break; }
+    case "noteDel": if(confirm(t("delNoteQ"))){ D.notes=D.notes.filter(x=>x.id!==el.dataset.id); touch(); render(); openNotes(); } break;
+    case "cloudSave": cloudTest(); break;
+    case "cloudPushNow": readGhInputs(); cloudPush(true); break;
+    case "cloudHelp": cloudHelpSheet(); break;
+    case "syncNow": autoFetchUpdate(true); break;
+    case "installHelp": installSheet(); break;
+    case "dismissChanges": P.changes=null; savePrefs(); renderMain(); break;
+    case "admin": if(S.admin) break; pwPrompt(t("admin"),"a",enterAdmin); break;
+    case "exitAdmin": readSettingsInputs(); readGhInputs(); flushSave(); S.admin=false; S.tab="home"; try{sessionStorage.removeItem("wzd3.adm");}catch(e){} S.month=null; render(); break;
+    case "importFile": pickFile(".json,application/json",async f=>{ try{ const nd=JSON.parse(await f.text()); if(!validData(nd)) throw 0;
+        if(nd.v<=D.v){ if(!confirm(t("olderFile"))) return; nd.v=D.v+1; } askApply(nd); }catch(e){ toast(t("badFile"),true); } }); break;
+    case "install": if(deferredInstall){ deferredInstall.prompt(); deferredInstall=null; renderMain(); } break;
+    case "cell": openCell(el.dataset.d,el.dataset.id); break;
+    case "dayNote": dayNoteSheet(el.dataset.d); break;
+    case "balance": balanceSheet(el.dataset.id); break;
+    case "empHead": empSheet(el.dataset.id); break;
+    case "editEmp": empSheet(el.dataset.id||null,el.dataset.b); break;
+    case "regen": if(confirm(t("regenConfirm"))){ snapNow(); fillDays(monthOf(S.month).days,named().map(e=>e.id)); touch(); renderMain(); toast(t("regenDone")); } break;
+    case "exportSheet": exportSheet(); break;
+    case "mv": { const i=+el.dataset.i, dir=+el.dataset.dir, b=D.emps[i].b; let j=i+dir; while(j>=0&&j<D.emps.length&&D.emps[j].b!==b) j+=dir; if(j<0||j>=D.emps.length) break; [D.emps[i],D.emps[j]]=[D.emps[j],D.emps[i]]; touch(); renderMain(); break; }
+    case "waLink": { const l=await buildLink(); window.open("https://wa.me/?text="+encodeURIComponent(t("msgUpdate")+"\n"+l),"_blank"); break; }
+    case "copyLink": { const l=await buildLink(); try{ await navigator.clipboard.writeText(l); toast(t("linkCopied")); }catch(e){ prompt("Link",l); } break; }
+    case "shareFile": { const f=fileOf(); if(navigator.canShare&&navigator.canShare({files:[f]})){ try{ await navigator.share({files:[f],title:D.settings.name}); }catch(e){} } else saveBlob(new Blob([JSON.stringify(D)],{type:"application/json"}),"schedule.json"); break; }
+    case "dlFile": saveBlob(new Blob([JSON.stringify(D)],{type:"application/json"}),"schedule.json"); break;
+    case "logo": pickFile("image/*",async f=>{ try{ D.settings.logo=await shrinkImage(f); touch(); render(); }catch(e){ toast(t("badFile"),true); } }); break;
+    case "logoReset": D.settings.logo=null; touch(); render(); break;
+    case "tf": D.settings.tf=el.dataset.v; touch(); tickClock(); renderMain(); break;
+    case "teamTog": D.settings.team=!D.settings.team; touch(); renderMain(); break;
+    case "chPw": changePw(el.dataset.k); break;
+    case "exportBackup": saveBlob(new Blob([JSON.stringify(D)],{type:"application/json"}),`wazzupdog-backup-${todayKey()}.json`); break;
+    case "importBackup": pickFile(".json,application/json",async f=>{ try{ const nd=JSON.parse(await f.text()); if(!validData(nd)) throw 0; snapNow(); nd.v=Date.now(); D=nd; normalize(); persist(); S.month=null; ensureMonthKey(); render(); toast(t("restored")); }catch(e){ toast(t("badFile"),true); } }); break;
+    case "restore": { const s=LS.get("snaps",[])[+el.dataset.i]; if(s){ D=clone(s.data); normalize(); D.v=Date.now(); persist(); S.month=null; ensureMonthKey(); render(); toast(t("restored")); } break; }
+    case "reset": if(confirm(t("confirmReset"))){ snapNow(); D=clone(DEFAULT_DATA); normalize(); D.v=Date.now(); persist(); S.month=null; ensureMonthKey(); render(); } break;
+    case "delMonth": if(confirm(t("confirmDelMonth"))){ D.months=D.months.filter(m=>m.k!==S.month); touch(); renderMain(); } break;
+  }
+});
+document.addEventListener("input",ev=>{ if(ev.target.id==="sName"||ev.target.id==="sSub"){ clearTimeout(readSettingsInputs.t); readSettingsInputs.t=setTimeout(readSettingsInputs,500); } });
+addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); deferredInstall=e; if(!S.admin&&S.tab==="more"&&$("#main")) renderMain(); });
+addEventListener("online",()=>{ if(S.admin){ if(P.pendingPush) cloudPush(); } else autoFetchUpdate(); });
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden&&!S.admin) autoFetchUpdate(); });
+addEventListener("hashchange",()=>{ if(location.hash.startsWith("#d=")){ const raw=location.hash.slice(3); history.replaceState(null,"",location.pathname+location.search); handleIncoming(raw); } });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeSheet(); });
+
+/* ---------- boot ---------- */
+(function boot(){
+  try{ if(sessionStorage.getItem("wzd3.adm")==="1"){ S.admin=true; S.tab="grid"; } }catch(e){}
+  render();
+  const hide=()=>{ const s=$("#splash"); if(!s) return; s.classList.add("hide"); setTimeout(()=>s.remove(),700); };
+  setTimeout(hide,1700);
+  if(location.hash.startsWith("#d=")){
+    const raw=location.hash.slice(3); history.replaceState(null,"",location.pathname+location.search);
+    setTimeout(()=>handleIncoming(raw),1900);
+  } else setTimeout(autoFetchUpdate,2500);
+  if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(()=>{});
+  setInterval(()=>{ if(S.admin){ if(P.pendingPush&&ghOn()) cloudPush(); } else autoFetchUpdate(); },120000);
+})();
+</script>
+</body>
+</html>
