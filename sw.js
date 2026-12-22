@@ -1,4 +1,4 @@
-const V="wzd-v7";
+const V="wzd-v8";
 const FILES=["./","index.html","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/maskable-512.png"].concat(["fonts/cairo-arabic-400.woff2", "fonts/cairo-arabic-700.woff2", "fonts/cairo-arabic-800.woff2", "fonts/cairo-latin-400.woff2", "fonts/cairo-latin-700.woff2", "fonts/cairo-latin-800.woff2", "fonts/tajawal-arabic-400.woff2", "fonts/tajawal-arabic-700.woff2", "fonts/tajawal-arabic-800.woff2", "fonts/tajawal-latin-400.woff2", "fonts/tajawal-latin-700.woff2", "fonts/tajawal-latin-800.woff2"]);
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()));});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()));});
