@@ -14,8 +14,20 @@ const VER_ = 2;   // نسخة الكود (لازم تكون 2 علشان تظه�
 const SHEET = 'Attendance';
 const TYPES = { in: 'Check-in', out: 'Check-out', xo: 'LEFT ZONE', xb: 'BACK IN ZONE' };
 
+const SHEET_ID = '';              // اختياري: لو السكريبت مش مربوط بالشيت، اكتب هنا ID الشيت (اللي في رابطه بين /d/ و /edit)
+function ss_() {
+  if (SHEET_ID) return SpreadsheetApp.openById(SHEET_ID);
+  const a = SpreadsheetApp.getActiveSpreadsheet();      // لو السكريبت اتفتح من داخل الشيت
+  if (a) return a;
+  const pr = PropertiesService.getScriptProperties();   // سكريبت مستقل: ينشئ شيت جديد مرة واحدة ويفتكره
+  const id = pr.getProperty('SSID');
+  if (id) return SpreadsheetApp.openById(id);
+  const n = SpreadsheetApp.create('WAZZUPDOG Attendance');
+  pr.setProperty('SSID', n.getId());
+  return n;
+}
 function sheet_() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = ss_();
   let s = ss.getSheetByName(SHEET);
   if (!s) {
     s = ss.insertSheet(SHEET);
