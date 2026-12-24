@@ -10,6 +10,7 @@ const MANAGER_EMAIL = '';         // اختياري: إيميلك لتنبيه �
 const TG_TOKEN = '';              // اختياري: توكن بوت تيليجرام
 const TG_CHAT = '';               // اختياري: رقم الشات في تيليجرام
 const TZ = 'Asia/Bahrain';
+const VER_ = 2;   // نسخة الكود (لازم تكون 2 علشان تظهر حالة الاتصال)
 const SHEET = 'Attendance';
 const TYPES = { in: 'Check-in', out: 'Check-out', xo: 'LEFT ZONE', xb: 'BACK IN ZONE' };
 
@@ -24,12 +25,18 @@ function sheet_() {
   return s;
 }
 function out_(o) {
+  o.now = Date.now(); o.v = VER_;
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 }
 function doPost(e) {
   try {
     const b = JSON.parse(e.postData.contents);
     if (b.key !== KEY) return out_({ ok: false, err: 'key' });
+    if (b.hb) {   // heartbeat: employee is online
+      b.hb.srv = Date.now();
+      CacheService.getScriptCache().put('pr_' + b.hb.e, JSON.stringify(b.hb), 21600);
+      return out_({ ok: true });
+    }
     const r = b.rec;
     if (!r || !r.id || !r.e || !r.ts) return out_({ ok: false, err: 'bad' });
     const lock = LockService.getScriptLock();
@@ -53,11 +60,19 @@ function doGet(e) {
     if (p.key !== KEY) return out_({ ok: false, err: 'key' });
     const s = sheet_(), n = s.getLastRow();
     if (p.action === 'ping') return out_({ ok: true, n: Math.max(0, n - 1) });
-    const from = Math.max(2, n - 2999);
-    const rows = n > 1 ? s.getRange(from, 11, n - from + 1, 1).getValues() : [];
+    let from = parseInt(p.from) || Math.max(2, n - 2999);
+    if (from < 2) from = 2;
     const recs = [];
-    rows.forEach(x => { try { recs.push(JSON.parse(x[0])); } catch (z) {} });
-    return out_({ ok: true, recs: recs });
+    if (n >= from) {
+      s.getRange(from, 11, n - from + 1, 1).getValues().forEach(x => { try { recs.push(JSON.parse(x[0])); } catch (z) {} });
+    }
+    const pres = {};
+    const ids = String(p.ids || '').split(',').filter(String);
+    if (ids.length) {
+      const got = CacheService.getScriptCache().getAll(ids.map(i => 'pr_' + i));
+      ids.forEach(i => { const v = got['pr_' + i]; if (v) { try { pres[i] = JSON.parse(v); } catch (z) {} } });
+    }
+    return out_({ ok: true, recs: recs, n: n, pres: pres });
   } catch (err) { return out_({ ok: false, err: String(err) }); }
 }
 function alert_(r) {
