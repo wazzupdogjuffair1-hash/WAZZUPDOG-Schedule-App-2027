@@ -10,7 +10,7 @@ const MANAGER_EMAIL = '';         // اختياري: إيميلك لتنبيه �
 const TG_TOKEN = '';              // اختياري: توكن بوت تيليجرام
 const TG_CHAT = '';               // اختياري: رقم الشات في تيليجرام
 const TZ = 'Asia/Bahrain';
-const VER_ = 3;   // نسخة الكود (3 = يدعم تذكيرات واتساب)
+const VER_ = 4;   // نسخة الكود (4 = يدعم تذكيرات الإيميل للموظفين + واتساب)
 const SHEET = 'Attendance';
 const TYPES = { in: 'Check-in', out: 'Check-out', xo: 'LEFT ZONE', xb: 'BACK IN ZONE' };
 
@@ -85,6 +85,7 @@ function doPost(e) {
       return out_({ ok: true });
     }
     if (b.q) return out_(remUpsert_(b.q, b.win || {}));
+    if (b.mq) return out_(mailUpsert_(b.mq, b.win || {}));
     const r = b.rec;
     if (!r || !r.id || !r.e || !r.ts) return out_({ ok: false, err: 'bad' });
     const lock = LockService.getScriptLock();
@@ -109,6 +110,7 @@ function doGet(e) {
     const s = sheet_(), n = s.getLastRow();
     if (p.action === 'ping') return out_({ ok: true, n: Math.max(0, n - 1), wa: WA_MODE || '' });
     if (p.action === 'remtest') { const x = waSend_(String(p.phone || ''), 'WAZZUPDOG: test message / رسالة تجربة ✅'); return out_({ ok: x.ok, note: x.note, mode: WA_MODE || 'off' }); }
+    if (p.action === 'mailtest') { const to = String(p.to || MANAGER_EMAIL || ''); const x = mailSend_(to, 'WAZZUPDOG · test / تجربة', 'Test email from WAZZUPDOG ✅\nرسالة تجربة من WAZZUPDOG ✅'); return out_({ ok: x.ok, note: x.note }); }
     if (p.action === 'remlist') return out_({ ok: true, rows: remList_(), mode: WA_MODE || 'off' });
     let from = parseInt(p.from) || Math.max(2, n - 2999);
     if (from < 2) from = 2;
@@ -198,14 +200,82 @@ function remTick() {
       if (!recs) recs = recent_();
       if (recs.some(x => x.e === it.e && x.d === it.d && x.k === it.t)) { s.getRange(row, 7).setValue('skipped (already done)'); return; }
     }
-    const res = waSend_(String(it.p), String(it.x));
+    const res = waSend_(String(it.p), String(it.x), it.g || '');
     s.getRange(row, 7, 1, 3).setValues([[res.ok ? 'sent' : 'failed', new Date(), res.note || '']]);
   });
 }
 function setupReminders() {
-  ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'remTick').forEach(t => ScriptApp.deleteTrigger(t));
+  ScriptApp.getProjectTriggers().filter(t => ['remTick', 'mailTick'].indexOf(t.getHandlerFunction()) >= 0).forEach(t => ScriptApp.deleteTrigger(t));
   ScriptApp.newTrigger('remTick').timeBased().everyMinutes(5).create();
+  ScriptApp.newTrigger('mailTick').timeBased().everyMinutes(5).create();
 }
+/* ================= تذكيرات الإيميل للموظفين ================= */
+const MAILQ = 'MailQueue';
+function mailq_() {
+  const ss = ss_(); let s = ss.getSheetByName(MAILQ);
+  if (!s) { s = ss.insertSheet(MAILQ); s.appendRow(['Key', 'Due', 'Name', 'Type', 'Email', 'Subject', 'Status', 'Sent at', 'Note', 'JSON']); s.setFrozenRows(1); }
+  return s;
+}
+function mailUpsert_(q, win) {
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    const s = mailq_(), n = s.getLastRow();
+    const rows = n > 1 ? s.getRange(2, 1, n - 1, 10).getValues() : [];
+    const idx = {}; rows.forEach((r, i) => { idx[r[0]] = i; });
+    const want = {}; let added = 0;
+    q.forEach(it => {
+      want[it.k] = 1;
+      const vals = [it.k, new Date(it.due), it.n, it.t, String(it.m), it.s];
+      if (idx[it.k] !== undefined) {
+        const r = rows[idx[it.k]];
+        if (r[6] === '' || r[6] === 'cancelled') {
+          s.getRange(idx[it.k] + 2, 1, 1, 7).setValues([vals.concat([''])]);
+          s.getRange(idx[it.k] + 2, 10).setValue(JSON.stringify(it));
+        }
+      } else { s.appendRow(vals.concat(['', '', '', JSON.stringify(it)])); added++; }
+    });
+    rows.forEach((r, i) => {
+      if (r[6] !== '' || want[r[0]]) return;
+      const d = new Date(r[1]).getTime();
+      if (win.from && d >= win.from && d <= win.to) s.getRange(i + 2, 7).setValue('cancelled');
+    });
+    return { ok: true, n: q.length, added: added };
+  } finally { lock.releaseLock(); }
+}
+function esc_(x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function mailHtml_(subject, text) {
+  const body = esc_(text).replace(/\n/g, '<br>');
+  return '<div style="font-family:Arial,Tahoma,sans-serif;background:#f4f1ec;padding:18px"><div style="max-width:520px;margin:auto;background:#fff;border-radius:16px;overflow:hidden;border:1px solid #e6dfd5">'
+    + '<div style="background:#1b1412;color:#f2b01e;padding:14px 18px;font-weight:800;letter-spacing:.08em">WAZZUPDOG</div>'
+    + '<div style="padding:18px;color:#241914;line-height:1.9;font-size:15px">' + body + '</div>'
+    + '<div style="padding:10px 18px;background:#faf7f2;color:#8a7f73;font-size:12px">' + esc_(subject) + '</div></div></div>';
+}
+function mailTick() {
+  const s = mailq_(), n = s.getLastRow(); if (n < 2) return;
+  const rows = s.getRange(2, 1, n - 1, 10).getValues(), now = Date.now(); let recs = null;
+  rows.forEach((r, i) => {
+    if (r[6] !== '') return;
+    const due = new Date(r[1]).getTime(); if (due > now) return;
+    const row = i + 2;
+    if (now - due > 30 * 60000) { s.getRange(row, 7).setValue('expired'); return; }
+    let it; try { it = JSON.parse(r[9]); } catch (z) { s.getRange(row, 7).setValue('bad'); return; }
+    if (it.t === 'm_out' || it.t === 'm_in') {
+      if (!recs) recs = recent_();
+      const kind = it.t === 'm_in' ? 'in' : 'out';
+      if (recs.some(x => x.e === it.e && x.d === it.d && x.k === kind)) { s.getRange(row, 7).setValue('skipped (already done)'); return; }
+    }
+    let res = { ok: false, note: 'no email' };
+    if (it.m && it.m !== '-') res = mailSend_(String(it.m), String(it.s), String(it.x));
+    if (it.g && typeof tgSend_ === 'function') { const tr = tgSend_(String(it.g), String(it.s) + '\n' + String(it.x)); res = { ok: res.ok || tr.ok, note: (res.note || '') + ' | telegram: ' + (tr.ok ? 'ok' : tr.note) }; }
+    s.getRange(row, 7, 1, 3).setValues([[res.ok ? 'sent' : 'failed', new Date(), res.note || '']]);
+  });
+}
+function mailSend_(to, subject, text) {
+  try { MailApp.sendEmail({ to: to, subject: subject, body: text, htmlBody: mailHtml_(subject, text), name: 'WAZZUPDOG' }); return { ok: true, note: 'email -> ' + to }; }
+  catch (e) { return { ok: false, note: 'email failed: ' + e }; }
+}
+// شغّلها مرة للتأكد من الإيميل (وتمنح صلاحية إرسال الإيميل)
+function testEmail() { return mailSend_(MANAGER_EMAIL, 'WAZZUPDOG test', 'Test email from WAZZUPDOG ✅ / رسالة تجربة'); }
 function tgSend_(user, text) {
   const r = UrlFetchApp.fetch('https://api.callmebot.com/text.php?user=' + encodeURIComponent(user) + '&text=' + encodeURIComponent(text), { muteHttpExceptions: true });
   const body = r.getContentText().replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(0, 180);
