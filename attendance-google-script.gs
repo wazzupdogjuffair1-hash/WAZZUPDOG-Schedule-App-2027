@@ -16,15 +16,38 @@ const TYPES = { in: 'Check-in', out: 'Check-out', xo: 'LEFT ZONE', xb: 'BACK IN 
 
 /* ===== تذكيرات واتساب (اختياري) =====
    WA_MODE = 'cloud'     -> WhatsApp Business Cloud API من Meta (يحتاج حساب Business + قالب رسالة معتمد)
-   WA_MODE = 'callmebot' -> خدمة CallMeBot المجانية (كل موظف يفعّلها مرة من موبايله ويعطيك الـ apikey)
+   WA_MODE = 'callmebot' -> خدمة CallMeBot لواتساب (كل موظف يفعّلها مرة من موبايله ويعطيك الـ apikey)
+   WA_MODE = 'tgbot'     -> تيليجرام عبر @CallMeBot_txtbot (كل موظف يفتح البوت ويرسل /start مرة واحدة، وتكتب يوزر تيليجرام بتاعه tg:'@user' تحت)
    سيبها فاضية '' لو مش عايز إرسال تلقائي (تقدر تستخدم زر "تذكير يدوي" في التطبيق). */
-const WA_MODE = '';
+const WA_MODE = 'tgbot';
 const WA_PHONE_ID = '';           // Meta: Phone number ID
 const WA_TOKEN = '';              // Meta: Permanent access token
 const WA_TEMPLATE = 'wzd_reminder';   // اسم القالب (Body فيه متغير واحد {{1}})
 const WA_LANG = 'ar';             // لغة القالب
 const WA_TEXT_FALLBACK = true;    // لو القالب فشل جرّب رسالة نصية (تنجح فقط خلال 24 ساعة من رد الموظف)
 const CALLMEBOT_KEYS = {};        // CallMeBot: {'97333123456':'123456'}
+
+/* ===== بيانات الإدارة والموظفين (الأرقام والمواعيد) ===== */
+const MANAGER_NAME = 'Manager';
+const MANAGER_PHONE = '97333030635';
+const MANAGER_TG = '';            // يوزر تيليجرام المدير '@username' (لازم يرسل /start لـ @CallMeBot_txtbot) - بدونه لن يصل شيء
+const REM_SOURCE = 'static';      // 'static' = المواعيد من جدول STAFF تحت | 'app' = المواعيد من التطبيق (تتبع تعديلاتك)
+const PRE_MIN = 60;               // تذكير قبل الوردية بـ (دقيقة)
+const IN_AFTER = 10;              // تذكير الحضور بعد بداية الوردية بـ (دقيقة) لو ما سجّل
+const OUT_AFTER = 0;              // تذكير الانصراف بعد نهاية الوردية بـ (دقيقة) لو ما سجّل
+const CHECK_IN = true, CHECK_OUT = true;
+// أيام الأسبوع: 0=الأحد 1=الاثنين 2=الثلاثاء 3=الأربعاء 4=الخميس 5=الجمعة 6=السبت ، null = إجازة
+const wk_ = (s, e, offDays) => { const w = {}; for (let i = 0; i < 7; i++) w[i] = (offDays || []).indexOf(i) >= 0 ? null : [s, e]; return w; };
+const STAFF = [
+  { name: 'Michael',     match: 'michael',  branch: 'Juffair', phone: '97339194576', tg: '', week: wk_('10:50', '20:00', [0]) },
+  { name: 'Nico',        match: 'nico',     branch: 'Juffair', phone: '97335408385', tg: '', week: wk_('20:00', '05:00', [2]) },
+  { name: 'Kenth',       match: 'kenth',    branch: 'Juffair', phone: '97334336948', tg: '', week: wk_('20:00', '05:00', [1]) },
+  { name: 'Abdelrhmen',  match: 'abdel',    branch: 'Hamala',  phone: '97338044176', tg: '',
+    week: { 6: ['12:00', '00:00'], 0: ['12:00', '17:00'], 1: ['12:00', '17:00'], 2: ['12:00', '18:00'], 3: ['12:00', '18:00'], 4: ['12:00', '21:00'], 5: ['12:00', '21:00'] } },
+  { name: 'Gerome',      match: 'gerome',   branch: 'Hamala',  phone: '97333219342', tg: '',
+    // السبت 12AM-5AM هو تكملة وردية الجمعة (18:00-05:00) فلا يُحسب وردية مستقلة
+    week: { 6: null, 0: ['17:00', '05:00'], 1: ['17:00', '05:00'], 2: ['18:00', '05:00'], 3: ['18:00', '05:00'], 4: ['18:00', '05:00'], 5: ['18:00', '05:00'] } }
+];
 
 const SHEET_ID = '';              // اختياري: لو السكريبت مش مربوط بالشيت، اكتب هنا ID الشيت (اللي في رابطه بين /d/ و /edit)
 function ss_() {
@@ -162,6 +185,7 @@ function recent_() {
 // شغّلها كل 5 دقايق بالـ Trigger (شغّل setupReminders مرة واحدة)
 function remTick() {
   if (!WA_MODE) return;
+  if (REM_SOURCE === 'static') return staticTick_();
   const s = rem_(), n = s.getLastRow(); if (n < 2) return;
   const rows = s.getRange(2, 1, n - 1, 10).getValues(), now = Date.now(); let recs = null;
   rows.forEach((r, i) => {
@@ -182,10 +206,23 @@ function setupReminders() {
   ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'remTick').forEach(t => ScriptApp.deleteTrigger(t));
   ScriptApp.newTrigger('remTick').timeBased().everyMinutes(5).create();
 }
-function waSend_(ph, text) {
+function tgSend_(user, text) {
+  const r = UrlFetchApp.fetch('https://api.callmebot.com/text.php?user=' + encodeURIComponent(user) + '&text=' + encodeURIComponent(text), { muteHttpExceptions: true });
+  const body = r.getContentText().replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(0, 180);
+  return { ok: r.getResponseCode() < 300 && !/error|not authori|failed|invalid/i.test(body), note: body };
+}
+function waSend_(ph, text, tg) {
   ph = String(ph).replace(/\D/g, '');
-  if (!ph) return { ok: false, note: 'no phone' };
+  if (!ph && WA_MODE !== 'tgbot') return { ok: false, note: 'no phone' };
   try {
+    if (WA_MODE === 'tgbot') {
+      const st = STAFF.filter(s => s.phone === ph)[0];
+      const own = tg || (st && st.tg) || (ph === MANAGER_PHONE ? MANAGER_TG : '');
+      const user = own || MANAGER_TG;
+      if (!user) return { ok: false, note: 'اكتب MANAGER_TG (يوزر تيليجرام المدير) أو tg للموظف في الكود' };
+      const msg = own ? text : '[→ ' + (st ? st.name : ph) + ' +' + ph + '] ' + text;
+      return tgSend_(user, msg);
+    }
     if (WA_MODE === 'cloud') {
       const url = 'https://graph.facebook.com/v20.0/' + WA_PHONE_ID + '/messages';
       const hdr = { Authorization: 'Bearer ' + WA_TOKEN };
@@ -205,4 +242,53 @@ function waSend_(ph, text) {
     }
     return { ok: false, note: 'WA_MODE is empty (automatic WhatsApp is off)' };
   } catch (e) { return { ok: false, note: String(e) }; }
+}
+
+
+/* ============ تذكيرات من جدول STAFF الثابت (REM_SOURCE='static') ============ */
+function bhDate_(ms) { return Utilities.formatDate(new Date(ms), TZ, 'yyyy-MM-dd'); }
+function bhDow_(ms) { return Number(Utilities.formatDate(new Date(ms), TZ, 'u')) % 7; }   // 0=الأحد
+function at_(ds, hm) { return Date.parse(ds + 'T' + hm + ':00+03:00'); }
+function shiftOf_(st, ds, ms) {
+  const w = st.week[bhDow_(ms)]; if (!w) return null;
+  const a = at_(ds, w[0]); let b = at_(ds, w[1]); if (b <= a) b += 86400000;
+  return { a: a, b: b, s: w[0], e: w[1] };
+}
+function staticTick_() {
+  const s = rem_(), n = s.getLastRow(), now = Date.now();
+  const done = {}; if (n > 1) s.getRange(2, 1, n - 1, 1).getValues().forEach(r => { done[r[0]] = 1; });
+  let recs = null;
+  [now, now + 86400000].forEach(day => {
+    const ds = bhDate_(day);
+    STAFF.forEach(st => {
+      const sh = shiftOf_(st, ds, day); if (!sh) return;
+      const items = [['pre', sh.a - PRE_MIN * 60000, '⏰ WAZZUPDOG: ورديتك اليوم ' + sh.s + ' – ' + sh.e + ' (فرع ' + (st.branch === 'Juffair' ? 'الجفير' : 'الهملة') + '). لا تنس تسجيل الحضور في التطبيق.\nYour shift: ' + sh.s + ' – ' + sh.e + ' (' + st.branch + '). Please check in via the app.']];
+      if (CHECK_IN) items.push(['in', sh.a + IN_AFTER * 60000, '⚠ WAZZUPDOG: لم يتم تسجيل حضورك لوردية ' + sh.s + '. سجّل الآن.\nYou have not checked in for your ' + sh.s + ' shift. Please check in now.']);
+      if (CHECK_OUT) items.push(['out', sh.b + OUT_AFTER * 60000, '🏁 WAZZUPDOG: انتهت ورديتك ' + sh.e + '. لا تنس تسجيل الانصراف.\nYour shift ended at ' + sh.e + '. Please check out.']);
+      items.forEach(it => {
+        const key = ds + '|' + st.name + '|' + it[0];
+        if (done[key]) return;
+        const due = it[1]; if (due > now || now - due > 25 * 60000) return;
+        if (it[0] === 'in' || it[0] === 'out') {
+          if (!recs) recs = recent_();
+          if (recs.some(x => String(x.n || '').toLowerCase().indexOf(st.match) >= 0 && x.d === ds && x.k === it[0])) { s.appendRow([key, new Date(due), st.name, it[0], st.phone, '', 'skipped (already done)', new Date(), '', '']); done[key] = 1; return; }
+        }
+        const res = waSend_(st.phone, it[2], st.tg);
+        s.appendRow([key, new Date(due), st.name, it[0], st.phone, it[2], res.ok ? 'sent' : 'failed', new Date(), res.note || '', '']); done[key] = 1;
+      });
+    });
+  });
+}
+// يرسل للمدير جدول الموظفين (شغّلها يدوياً أو بـ Trigger أسبوعي)
+function sendRoster() {
+  const D = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+  let t = 'Employee Schedule\nManager: +' + MANAGER_PHONE + '\n';
+  ['Juffair', 'Hamala'].forEach(b => {
+    t += '\n== ' + b + ' ==\n';
+    STAFF.filter(s => s.branch === b).forEach(s => {
+      t += '• ' + s.name + ' (+' + s.phone + ')\n';
+      for (let i = 0; i < 7; i++) { const w = s.week[i]; t += '   ' + D[i] + ': ' + (w ? w[0] + ' – ' + w[1] : 'إجازة') + '\n'; }
+    });
+  });
+  return tgSend_(MANAGER_TG, t);
 }
