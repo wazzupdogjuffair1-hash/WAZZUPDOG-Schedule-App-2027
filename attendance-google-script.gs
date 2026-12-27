@@ -10,7 +10,7 @@ const MANAGER_EMAIL = '';         // اختياري: إيميلك لتنبيه �
 const TG_TOKEN = '';              // اختياري: توكن بوت تيليجرام
 const TG_CHAT = '';               // اختياري: رقم الشات في تيليجرام
 const TZ = 'Asia/Bahrain';
-const VER_ = 4;   // نسخة الكود (4 = يدعم تذكيرات الإيميل للموظفين + واتساب)
+const VER_ = 6;   // نسخة الكود (5 = جدول الموظفين في الشيت + تذكيرات الإيميل + واتساب)
 const SHEET = 'Attendance';
 const TYPES = { in: 'Check-in', out: 'Check-out', xo: 'LEFT ZONE', xb: 'BACK IN ZONE' };
 
@@ -71,6 +71,8 @@ function sheet_() {
   }
   return s;
 }
+// شغّلها يدوياً: بتطبع رابط الشيت الحقيقي اللي بيكتب فيه التطبيق (View ← Logs)
+function whereIsMySheet() { const ss = ss_(); Logger.log(ss.getName() + ' → ' + ss.getUrl()); return ss.getUrl(); }
 function out_(o) {
   o.now = Date.now(); o.v = VER_;
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
@@ -86,6 +88,7 @@ function doPost(e) {
     }
     if (b.q) return out_(remUpsert_(b.q, b.win || {}));
     if (b.mq) return out_(mailUpsert_(b.mq, b.win || {}));
+    if (b.sch) return out_(schedUpsert_(b.sch));
     const r = b.rec;
     if (!r || !r.id || !r.e || !r.ts) return out_({ ok: false, err: 'bad' });
     const lock = LockService.getScriptLock();
@@ -108,7 +111,7 @@ function doGet(e) {
     const p = e.parameter || {};
     if (p.key !== KEY) return out_({ ok: false, err: 'key' });
     const s = sheet_(), n = s.getLastRow();
-    if (p.action === 'ping') return out_({ ok: true, n: Math.max(0, n - 1), wa: WA_MODE || '' });
+    if (p.action === 'ping') { const ss0 = ss_(); return out_({ ok: true, n: Math.max(0, n - 1), wa: WA_MODE || '', url: ss0.getUrl(), sheet: ss0.getName() }); }
     if (p.action === 'remtest') { const x = waSend_(String(p.phone || ''), 'WAZZUPDOG: test message / رسالة تجربة ✅'); return out_({ ok: x.ok, note: x.note, mode: WA_MODE || 'off' }); }
     if (p.action === 'mailtest') { const to = String(p.to || MANAGER_EMAIL || ''); const x = mailSend_(to, 'WAZZUPDOG · test / تجربة', 'Test email from WAZZUPDOG ✅\nرسالة تجربة من WAZZUPDOG ✅'); return out_({ ok: x.ok, note: x.note }); }
     if (p.action === 'remlist') return out_({ ok: true, rows: remList_(), mode: WA_MODE || 'off' });
@@ -361,4 +364,21 @@ function sendRoster() {
     });
   });
   return tgSend_(MANAGER_TG, t);
+}
+
+
+/* ================= الجدول داخل الشيت (تبويب Schedule) ================= */
+function schedUpsert_(sch) {
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    const ss = ss_(); let s = ss.getSheetByName('Schedule'); if (!s) s = ss.insertSheet('Schedule', 0);
+    s.clear();
+    const rows = [sch.head].concat(sch.rows || []);
+    s.getRange(1, 1, rows.length, rows[0].length).setValues(rows);
+    s.setFrozenRows(1);
+    s.getRange(1, 1, 1, rows[0].length).setFontWeight('bold').setBackground('#1b1412').setFontColor('#ffffff');
+    s.getRange(rows.length + 2, 1).setValue('Updated ' + Utilities.formatDate(new Date(sch.at || Date.now()), TZ, 'yyyy-MM-dd HH:mm') + ' (Bahrain)');
+    s.setColumnWidths(1, rows[0].length, 110); s.setColumnWidth(3, 130); s.setColumnWidth(10, 160);
+    return { ok: true, n: rows.length - 1, url: ss.getUrl(), sheet: ss.getName() };
+  } finally { lock.releaseLock(); }
 }
