@@ -1,4 +1,4 @@
-const V="wzd-v194";
+const V="wzd-v195";
 const CORE=["./","index.html","manifest.webmanifest","wzd-icon-192.png","wzd-icon-512.png","wzd-icon-maskable.png","wzd-apple-touch.png"];
 const MORE=["icons/icon-192.png","icons/icon-512.png","icons/maskable-512.png","icons/apple-touch-icon.png"].concat(["fonts/cairo-arabic-400.woff2", "fonts/cairo-arabic-700.woff2", "fonts/cairo-arabic-800.woff2", "fonts/cairo-latin-400.woff2", "fonts/cairo-latin-700.woff2", "fonts/cairo-latin-800.woff2", "fonts/tajawal-arabic-400.woff2", "fonts/tajawal-arabic-700.woff2", "fonts/tajawal-arabic-800.woff2", "fonts/tajawal-latin-400.woff2", "fonts/tajawal-latin-700.woff2", "fonts/tajawal-latin-800.woff2"]);
 /* a missing file must never block installation: each one is cached on its own, failures ignored */
